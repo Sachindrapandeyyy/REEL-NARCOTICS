@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 4,
+  "versionName": "2.2.0",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-10T00:00:00Z",
+  "apk": {
+    "url": "https://reel-narcotics-releases.public.blob.vercel-storage.com/releases/2.2.0/reel-narcotics-2.2.0.apk",
+    "sizeBytes": 11786392,
+    "sha256": "1d67e55808605eaa43f6858ad615546f76696110ed512da3edc14e9d04e049a0"
+  },
+  "releaseNotes": [
+    "Production Release v2.2.0 with Scandinavian Kinfolk Minimalist UI",
+    "Complete Day & Night Mode with 1-tap quick toggle and persistence",
+    "High-resolution native landscape artwork (Day & Night)",
+    "Selective Nuclear Lock with granular feed controls",
+    "Extended 0 to 90 Days timer steppers with 5-minute precision",
+    "Automated Release & Update Infrastructure with SHA-256 verification"
+  ]
+}

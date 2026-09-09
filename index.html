@@ -511,7 +511,7 @@
           <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-emerald-accent text-black font-extrabold flex items-center justify-center text-sm sm:text-lg mb-3 sm:mb-5">1</div>
           <h3 class="text-base sm:text-lg font-bold text-white">Download APK</h3>
           <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Tap the download button below. Your browser will download <code class="text-emerald-bright font-mono text-xs break-all">ReelNarcotics-v2.0-Release.apk</code> (10.5 MB).
+            Tap the download button below. Your browser will download <code id="apkDownloadFilename" class="text-emerald-bright font-mono text-xs break-all">reel-narcotics-2.2.0.apk</code> (<span id="apkDownloadSize">11.2 MB</span>).
           </p>
         </div>
 
@@ -839,9 +839,40 @@
       if (backdrop) backdrop.addEventListener('click', closeMenu);
       navLinks.forEach(link => link.addEventListener('click', closeMenu));
 
-      // Download Modal & APK Logic
-      const apkUrl = 'assets/ReelNarcotics-v2.0-Release.apk';
-      const apkFileName = 'ReelNarcotics-v2.0-Release.apk';
+      // Dynamic Release Metadata Loader & APK Download Logic
+      let currentApkUrl = 'assets/ReelNarcotics-v2.0-Release.apk';
+      let currentApkFileName = 'ReelNarcotics-v2.0-Release.apk';
+
+      async function loadReleaseMetadata() {
+        try {
+          const res = await fetch('latest/update.json?t=' + Date.now());
+          if (!res.ok) return;
+          const manifest = await res.json();
+          if (manifest && manifest.apk && manifest.apk.url) {
+            currentApkUrl = manifest.apk.url;
+            currentApkFileName = `reel-narcotics-${manifest.versionName || 'latest'}.apk`;
+            
+            // Dynamically update all download trigger buttons
+            document.querySelectorAll('.download-trigger').forEach(el => {
+              el.setAttribute('href', currentApkUrl);
+              el.setAttribute('download', currentApkFileName);
+            });
+
+            // Update UI file name and size badges if present
+            const fnEl = document.getElementById('apkDownloadFilename');
+            if (fnEl) fnEl.textContent = currentApkFileName;
+
+            const sizeEl = document.getElementById('apkDownloadSize');
+            if (sizeEl && manifest.apk.sizeBytes) {
+              sizeEl.textContent = (manifest.apk.sizeBytes / (1024 * 1024)).toFixed(1) + ' MB';
+            }
+          }
+        } catch (e) {
+          console.log('Using local fallback APK asset', e);
+        }
+      }
+      loadReleaseMetadata();
+
       const emailModal = document.getElementById('emailCaptureModal');
       const emailModalBox = document.getElementById('emailModalBox');
       const closeEmailModalBtn = document.getElementById('closeEmailModal');
@@ -873,8 +904,8 @@
 
       function startApkDownload() {
         const link = document.createElement('a');
-        link.href = apkUrl;
-        link.download = apkFileName;
+        link.href = currentApkUrl;
+        link.download = currentApkFileName;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
