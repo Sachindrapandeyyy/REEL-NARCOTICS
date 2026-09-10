@@ -29,12 +29,16 @@
   ],
   "rewrites": [
     {
+      "source": "/latest/update.json",
+      "destination": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/latest/update.json"
+    },
+    {
       "source": "/update.json",
-      "destination": "/latest/update.json"
+      "destination": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/latest/update.json"
     },
     {
       "source": "/api/releases/latest",
-      "destination": "/latest/update.json"
+      "destination": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/latest/update.json"
     }
   ]
 }
