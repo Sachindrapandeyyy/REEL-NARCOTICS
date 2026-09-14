@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 10,
+  "versionName": "2.3.5",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-14T10:45:00Z",
+  "apk": {
+    "url": "https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION/releases/download/v2.3.5/app-release.apk",
+    "fallbackUrl": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/releases/2.3.5/reel-narcotics-2.3.5.apk",
+    "sizeBytes": 11824466,
+    "sha256": "b9d057a9d7deb53632e63f48da29e7bef4528728802f5a0e6a41bfbd012e3fc4"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.3.5 (Build 10) Production Release",
+    "Fixed Device Admin activation lifecycle across all Android OEMs (Infinix, Samsung, Xiaomi, Vivo, OnePlus)",
+    "Surgical Shorts and Reels feed ejection without closing host application or DMs",
+    "Mutual exclusion and live timer extension for Nuclear Mode focus commitments",
+    "100% Offline blocking engine with zero analytics and zero telemetry",
+    "High-contrast Scandinavian Earth Palette UI with full Day/Night mode support"
+  ]
+}
