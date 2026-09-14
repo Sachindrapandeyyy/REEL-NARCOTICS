@@ -25,20 +25,33 @@
           "value": "*"
         }
       ]
+    },
+    {
+      "source": "/assets/(.*).apk",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/latest/update.json",
-      "destination": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/latest/update.json"
-    },
-    {
       "source": "/update.json",
-      "destination": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/latest/update.json"
+      "destination": "/latest/update.json"
     },
     {
       "source": "/api/releases/latest",
-      "destination": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/latest/update.json"
+      "destination": "/latest/update.json"
     }
   ]
 }

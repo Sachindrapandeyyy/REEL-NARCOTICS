@@ -848,8 +848,12 @@
           const res = await fetch('latest/update.json?t=' + Date.now());
           if (!res.ok) return;
           const manifest = await res.json();
-          if (manifest && manifest.apk && manifest.apk.url) {
-            currentApkUrl = manifest.apk.url;
+          if (manifest && manifest.apk) {
+            let apkUrl = manifest.apk.url;
+            if (!apkUrl || apkUrl.includes('github.com/Sachindrapandeyyy')) {
+              apkUrl = manifest.apk.fallbackUrl || 'assets/ReelNarcotics-v2.3.5-Release.apk';
+            }
+            currentApkUrl = apkUrl;
             const version = manifest.versionName || '2.3.5';
             currentApkFileName = `ReelNarcotics-v${version}-Release.apk`;
             

@@ -7,7 +7,7 @@
   "mandatory": false,
   "releaseDate": "2026-09-14T10:45:00Z",
   "apk": {
-    "url": "https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION/releases/download/v2.3.5/app-release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.5-Release.apk",
     "fallbackUrl": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/releases/2.3.5/reel-narcotics-2.3.5.apk",
     "sizeBytes": 11824466,
     "sha256": "b9d057a9d7deb53632e63f48da29e7bef4528728802f5a0e6a41bfbd012e3fc4"
