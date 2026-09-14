@@ -1,23 +1,22 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 10,
-  "versionName": "2.3.5",
+  "versionCode": 11,
+  "versionName": "2.3.6",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-14T10:45:00Z",
+  "releaseDate": "2026-09-14T15:20:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.5-Release.apk",
-    "fallbackUrl": "https://wrsps1etaszror9m.public.blob.vercel-storage.com/releases/2.3.5/reel-narcotics-2.3.5.apk",
-    "sizeBytes": 11824466,
-    "sha256": "b9d057a9d7deb53632e63f48da29e7bef4528728802f5a0e6a41bfbd012e3fc4"
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.6-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11828020,
+    "sha256": "350662d44003e4b58342314f2b6005ec1e797c6b9c15d60779d9d4320fb5d206"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.3.5 (Build 10) Production Release",
-    "Fixed Device Admin activation lifecycle across all Android OEMs (Infinix, Samsung, Xiaomi, Vivo, OnePlus)",
-    "Surgical Shorts and Reels feed ejection without closing host application or DMs",
-    "Mutual exclusion and live timer extension for Nuclear Mode focus commitments",
-    "100% Offline blocking engine with zero analytics and zero telemetry",
-    "High-contrast Scandinavian Earth Palette UI with full Day/Night mode support"
+    "Reel Narcotics v2.3.6 (Build 11) Multi-OEM Release",
+    "Smart OEM environment detection and direct deep link navigation for Accessibility Settings across Vivo, POCO, Samsung, and OnePlus",
+    "Enhanced Device Admin activation with automatic fallback for MIUI countdowns and Vivo security dialogs",
+    "Restricted Settings 3-step lifecycle guidance for Android 13, 14, and 15",
+    "100% Offline blocking engine with zero analytics and zero telemetry"
   ]
 }

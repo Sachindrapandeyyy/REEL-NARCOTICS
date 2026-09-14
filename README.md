@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://sachindrapandeyyy.github.io/REEL-NARCOTICS/"><img src="https://img.shields.io/badge/Live%20Website-Visit%20Site-10B981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Site"></a>
-  <a href="assets/ReelNarcotics-v2.3.5-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v2.3.5)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="assets/ReelNarcotics-v2.3.6-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v2.3.6)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-0B0F19?style=for-the-badge&logo=shield&logoColor=white" alt="100% Offline">
 </p>
 
@@ -36,7 +36,7 @@ Visit the official product page to explore features and download the release APK
 
 ## 📲 Download & Installation
 
-1. **Download APK**: Download [`ReelNarcotics-v2.3.5-Release.apk`](assets/ReelNarcotics-v2.3.5-Release.apk) (11.3 MB).
+1. **Download APK**: Download [`ReelNarcotics-v2.3.6-Release.apk`](assets/ReelNarcotics-v2.3.6-Release.apk) (11.3 MB).
 2. **Install**: If prompted by Android with *"Install unknown apps"*, tap **Settings → Allow from this source → Install**.
 3. **Arm Shield**: Open the app and follow the 1-tap setup assistant for Accessibility Shield and Device Administrator.
 
