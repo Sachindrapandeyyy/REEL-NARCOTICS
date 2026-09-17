@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 11,
-  "versionName": "2.3.6",
+  "versionCode": 12,
+  "versionName": "2.3.7",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-14T15:20:00Z",
+  "releaseDate": "2026-09-17T01:20:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.6-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.7-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11828020,
-    "sha256": "350662d44003e4b58342314f2b6005ec1e797c6b9c15d60779d9d4320fb5d206"
+    "sizeBytes": 11829508,
+    "sha256": "9e5c3d1a82d1e4b2bbebebde15528563f89b0cb0c641c9582582bd2d5412d2ae"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.3.6 (Build 11) Multi-OEM Release",
-    "Smart OEM environment detection and direct deep link navigation for Accessibility Settings across Vivo, POCO, Samsung, and OnePlus",
-    "Enhanced Device Admin activation with automatic fallback for MIUI countdowns and Vivo security dialogs",
-    "Restricted Settings 3-step lifecycle guidance for Android 13, 14, and 15",
-    "100% Offline blocking engine with zero analytics and zero telemetry"
+    "Reel Narcotics v2.3.7 (Build 12) Nuclear Accessibility Hardening",
+    "Bulletproof Accessibility Service protection: Prevents disabling the service or tampering with settings during Nuclear Mode and Focus Lock sessions",
+    "Zero-debounce tamper ejection: Instantly dismisses system 'Stop Reel Narcotics' confirmation dialogs and toggle screens without delay",
+    "Device Admin Instant Lock: Calls dpm.lockNow() upon detected tamper attempts in Nuclear Mode, completely cutting off touch interactions before switches can be toggled",
+    "Multi-OEM coverage: Enhanced detection across Vivo, POCO/MIUI, Samsung OneUI, ColorOS, and AOSP"
   ]
 }

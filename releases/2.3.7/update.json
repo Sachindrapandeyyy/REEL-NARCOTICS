@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 12,
+  "versionName": "2.3.7",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-17T01:20:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.7-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11829508,
+    "sha256": "9e5c3d1a82d1e4b2bbebebde15528563f89b0cb0c641c9582582bd2d5412d2ae"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.3.7 (Build 12) Nuclear Accessibility Hardening",
+    "Bulletproof Accessibility Service protection: Prevents disabling the service or tampering with settings during Nuclear Mode and Focus Lock sessions",
+    "Zero-debounce tamper ejection: Instantly dismisses system 'Stop Reel Narcotics' confirmation dialogs and toggle screens without delay",
+    "Device Admin Instant Lock: Calls dpm.lockNow() upon detected tamper attempts in Nuclear Mode, completely cutting off touch interactions before switches can be toggled",
+    "Multi-OEM coverage: Enhanced detection across Vivo, POCO/MIUI, Samsung OneUI, ColorOS, and AOSP"
+  ]
+}
