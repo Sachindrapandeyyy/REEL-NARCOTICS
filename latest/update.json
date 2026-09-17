@@ -1,22 +1,23 @@
-{
+﻿{
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 12,
-  "versionName": "2.3.7",
+  "versionCode": 13,
+  "versionName": "2.3.8",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-17T01:20:00Z",
+  "releaseDate": "2026-09-17T01:40:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.7-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.3.8-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11829508,
-    "sha256": "9e5c3d1a82d1e4b2bbebebde15528563f89b0cb0c641c9582582bd2d5412d2ae"
+    "sizeBytes": 11832092,
+    "sha256": "0c608a6190e2e1b60fbacb46a253f1f2376e61e2f81afc16b667bdfea72faede"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.3.7 (Build 12) Nuclear Accessibility Hardening",
-    "Bulletproof Accessibility Service protection: Prevents disabling the service or tampering with settings during Nuclear Mode and Focus Lock sessions",
-    "Zero-debounce tamper ejection: Instantly dismisses system 'Stop Reel Narcotics' confirmation dialogs and toggle screens without delay",
-    "Device Admin Instant Lock: Calls dpm.lockNow() upon detected tamper attempts in Nuclear Mode, completely cutting off touch interactions before switches can be toggled",
-    "Multi-OEM coverage: Enhanced detection across Vivo, POCO/MIUI, Samsung OneUI, ColorOS, and AOSP"
+    "Reel Narcotics v2.3.8 (Build 13) Universal Compatibility & Frictionless Setup",
+    "Compressed 3-Step Setup: Slashed onboarding from 9 tedious steps to 3 quick screens (<20s to protection)",
+    "Scary Dialog Elimination: Decoupled Device Admin from Day 1 onboarding so new users never face alarming 'Erase data' warnings",
+    "Contextual Nuclear Armor: Device Admin is only prompted when you explicitly arm Nuclear Mode, guaranteeing unbreakable anti-tamper defense",
+    "Android 13/14/15 Sideload Wizard: Dynamic 2-step navigation to unlock 'Restricted Settings' seamlessly across Vivo FuntouchOS, POCO/Xiaomi HyperOS/MIUI, Samsung OneUI, OnePlus/Oppo ColorOS, and Pixel",
+    "OEM Task-Killer Armor: Background and battery guard direct shortcuts prevent phone manufacturers from killing the Accessibility service"
   ]
 }
