@@ -9,8 +9,8 @@
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.0-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11847498,
-    "sha256": "bd1ff215de9414acd4f82c3421f9716b0c66a4d3e85a489354d5d1777d2674c6"
+    "sizeBytes": 11850037,
+    "sha256": "b45a6c92620e0cee13471e6652db3cae9d53d0936c6ca319fbba2fc18b896e56"
   },
   "releaseNotes": [
     "Reel Narcotics v2.4.0 (Build 14) Daily Habit Loop & Bedtime Sleep Shield",
