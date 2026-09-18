@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 14,
+  "versionName": "2.4.0",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-18T16:00:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.0-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11847498,
+    "sha256": "bd1ff215de9414acd4f82c3421f9716b0c66a4d3e85a489354d5d1777d2674c6"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.4.0 (Build 14) Daily Habit Loop & Bedtime Sleep Shield",
+    "Morning Focus Pledge (8:00 AM): Uplifting morning intention notification to break dopamine loops before scrolling starts",
+    "Evening Victory Digest (9:00 PM): Daily celebration displaying reclaimed focus time, total reels blocked, and your active streak",
+    "Bedtime Sleep Shield (11:00 PM – 06:30 AM): Automatic overnight focus lock that prevents doomscrolling in bed and guards restorative sleep",
+    "Settings Screen Overhaul: Modern toggles, real-time status badges, and 100% offline battery-friendly AlarmManager scheduling"
+  ]
+}
