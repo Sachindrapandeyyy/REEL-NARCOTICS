@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 15,
+  "versionName": "2.4.1",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-19T12:00:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.1-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11851259,
+    "sha256": "b92ee596e46cb518487d2eaa9269458eef0e17b65391cc66fa3028cd1d79a2b9"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.4.1 (Build 15) Precision Zero-False-Positive Engine & Core Whitelist",
+    "Search Immunity: Google Search queries (government regulations, IAS security escort rules, UPSC exams, news) are 100% immune from false-positive interruptions",
+    "Essential Core Whitelist: Dialers, Calls, SMS, WhatsApp, Telegram, Gmail, Maps, Clock, and Calculator are whitelisted and never closed or blocked",
+    "Browser-Scoped Keyword Guard: Adult keyword scanner strictly confined to web browsers; pruned ambiguous keywords ('escort', 'naked', 'sensual') and enforced multi-signal threshold",
+    "Pager Layout Hardening: Generic short-form detector now requires explicit short video audio and vertical action clusters, eliminating false triggers in standard Android apps"
+  ]
+}
