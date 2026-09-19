@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 16,
+  "versionName": "2.4.2",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-19T17:35:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.2-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11852271,
+    "sha256": "4608d72e31298cf982200c76e6ec6662c500b8449ff29eca3d71ea6bdb8bf1e6"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.4.2 (Build 16) Universal Multi-OEM Safety & Notification Shield",
+    "Universal OEM Whitelist: In-call dialers, telecom, emergency services, calculators, clocks, and cameras across Samsung, Xiaomi/POCO, Vivo/iQOO, Oppo/Realme/OnePlus, Infinix/Tecno, and Pixel are permanently immune from interference",
+    "Notification Shield (Android 13+): Added POST_NOTIFICATIONS permission for reliable daily habit pledges and focus victory summaries",
+    "Transsion XOS Precision Navigation: Updated setup guide tailored to Infinix and Tecno OS quirks with direct toggle instructions",
+    "100% Offline & Private: Zero telemetry, zero analytics, zero external network traffic"
+  ]
+}
