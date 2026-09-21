@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 16,
-  "versionName": "2.4.2",
+  "versionCode": 17,
+  "versionName": "2.4.3",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-19T17:35:00Z",
+  "releaseDate": "2026-09-21T12:00:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.2-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.3-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11852271,
-    "sha256": "4608d72e31298cf982200c76e6ec6662c500b8449ff29eca3d71ea6bdb8bf1e6"
+    "sizeBytes": 11852510,
+    "sha256": "14172d705d1858cd388b67b62757d59f8874d2f405a5cadb1d8ad4e5df19daf7"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.4.2 (Build 16) Universal Multi-OEM Safety & Notification Shield",
-    "Universal OEM Whitelist: In-call dialers, telecom, emergency services, calculators, clocks, and cameras across Samsung, Xiaomi/POCO, Vivo/iQOO, Oppo/Realme/OnePlus, Infinix/Tecno, and Pixel are permanently immune from interference",
-    "Notification Shield (Android 13+): Added POST_NOTIFICATIONS permission for reliable daily habit pledges and focus victory summaries",
-    "Transsion XOS Precision Navigation: Updated setup guide tailored to Infinix and Tecno OS quirks with direct toggle instructions",
+    "Reel Narcotics v2.4.3 (Build 17) Surgical Player-Only Interception & Educational Search Immunity",
+    "YouTube Search Immunity: Searching Physics Wallah (PW), tutorials, and lectures is 100% immune from false kills even when results display inline Shorts shelves or #shorts tags",
+    "Surgical Player-Only Blocking: Blocking only triggers when an actual full-screen Short, Reel, or Spotlight player is actively opened or the dedicated short-form tab is selected",
+    "Instagram & Snapchat Exemption: Direct messages (DMs), explore search, camera, and standard feed remain completely accessible without friction",
     "100% Offline & Private: Zero telemetry, zero analytics, zero external network traffic"
   ]
 }
