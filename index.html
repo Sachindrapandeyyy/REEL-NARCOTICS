@@ -600,42 +600,42 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-obsidian-700/80">
           <div>
             <div class="flex items-center gap-3">
-              <span class="text-xl sm:text-2xl font-black text-white font-mono">v2.4.4</span>
+              <span class="text-xl sm:text-2xl font-black text-white font-mono">v2.4.5</span>
               <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-accent text-black">LATEST STABLE</span>
               <span class="text-xs text-slate-400 font-mono">Android 8.0 – 15</span>
             </div>
             <p class="mt-1 text-sm text-slate-300 font-medium">
-              Hardened Focus Mode &amp; Surgical Ejection Overhaul
+              Bug Fixes &amp; Nuclear Lock Shielding Overhaul
             </p>
           </div>
-          <a href="assets/ReelNarcotics-v2.4.4-Release.apk" download="ReelNarcotics-v2.4.4-Release.apk" class="download-trigger inline-flex items-center justify-center px-5 py-2.5 text-xs sm:text-sm font-bold text-black bg-emerald-accent hover:bg-emerald-bright rounded-xl shadow-lg transition active:scale-95 flex-shrink-0">
+          <a href="assets/ReelNarcotics-v2.4.5-Release.apk" download="ReelNarcotics-v2.4.5-Release.apk" class="download-trigger inline-flex items-center justify-center px-5 py-2.5 text-xs sm:text-sm font-bold text-black bg-emerald-accent hover:bg-emerald-bright rounded-xl shadow-lg transition active:scale-95 flex-shrink-0">
             Download Update (11.3 MB) ➔
           </a>
         </div>
 
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div class="p-4 rounded-2xl bg-obsidian-950/60 border border-obsidian-800">
-            <div class="text-emerald-bright font-black text-base mb-1">🛡️ Hardened Shorts Detection</div>
+            <div class="text-emerald-bright font-black text-base mb-1">☢️ Nuclear Lock TikTok Shield</div>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Fixed shelf exemption false-positives; active Shorts player layouts (including vertical RecyclerView pagers) are now decisively detected and intercepted.
+              Added TikTok and generic short feeds to selective Nuclear Lock shields, eliminating bypass where TikTok feeds went unrestricted during Nuclear mode.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-obsidian-950/60 border border-obsidian-800">
-            <div class="text-emerald-bright font-black text-base mb-1">⚡ Smart Tab Ejection</div>
+            <div class="text-emerald-bright font-black text-base mb-1">🎵 TikTok Lite Full Coverage</div>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Navigating directly to dedicated Shorts or Reels tabs now instantly ejects to Home Screen, breaking infinite loop traps where BACK was previously ineffective.
+              Added package detection for TikTok Lite (<code>com.zhiliaoapp.musically.go</code>) to block TikTok Lite across all focus sessions.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-obsidian-950/60 border border-obsidian-800">
-            <div class="text-emerald-bright font-black text-base mb-1">📱 Expanded Platform Coverage</div>
+            <div class="text-emerald-bright font-black text-base mb-1">🔄 Reboot Alarm Persistence</div>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Full support for modern Instagram clips viewer containers and updated YouTube bottom navigation layouts without ID dependencies.
+              Resolved asynchronous DataStore race condition in BootCompletedReceiver to reliably reschedule focus lock expiration alarms on device reboot.
             </p>
           </div>
           <div class="p-4 rounded-2xl bg-obsidian-950/60 border border-obsidian-800">
-            <div class="text-emerald-bright font-black text-base mb-1">🔍 Study Search Immunity</div>
+            <div class="text-emerald-bright font-black text-base mb-1">🛡️ Browser URL &amp; Chat Immunity</div>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Educational searches, lecture playlists, and long-form study streams remain 100% immune from false interruptions.
+              Prioritized dedicated address bar view IDs to eliminate false-positive body text matching, and whitelisted Messenger chat threads and composers.
             </p>
           </div>
         </div>
@@ -643,13 +643,25 @@
 
       <!-- Version History Timeline Cards -->
       <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <!-- v2.4.4 -->
+        <div class="glass-card rounded-2xl p-5 border-obsidian-700">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-sm text-emerald-bright">v2.4.4</span>
+            <span class="text-[10px] font-mono text-slate-400">Build 18</span>
+          </div>
+          <h4 class="mt-2 text-sm font-bold text-white">Hardened Focus Mode &amp; Surgical Ejection</h4>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
+            Eliminated YouTube Shorts shelf false-positive trap, added instant Home ejection on dedicated short-form tabs, and broadened Instagram clips viewer detection.
+          </p>
+        </div>
+
         <!-- v2.4.3 -->
         <div class="glass-card rounded-2xl p-5 border-obsidian-700">
           <div class="flex items-center justify-between">
             <span class="font-mono font-bold text-sm text-emerald-bright">v2.4.3</span>
             <span class="text-[10px] font-mono text-slate-400">Build 17</span>
           </div>
-          <h4 class="mt-2 text-sm font-bold text-white">Surgical Player-Only Interception &amp; Search Immunity</h4>
+          <h4 class="mt-2 text-sm font-bold text-white">Surgical Player Interception &amp; Search Immunity</h4>
           <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
             Engineered search query immunity for educational playlists; restricted blocking strictly to active full-screen players and short-form tabs.
           </p>
@@ -676,18 +688,6 @@
           <h4 class="mt-2 text-sm font-bold text-white">Zero False-Positive Engine &amp; Essential Whitelist</h4>
           <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
             Eliminated false triggers in educational web searches and study queries, whitelisted essential utility apps, and confined adult scanner strictly to web browsers.
-          </p>
-        </div>
-
-        <!-- v2.4.0 -->
-        <div class="glass-card rounded-2xl p-5 border-obsidian-700">
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-sm text-emerald-bright">v2.4.0</span>
-            <span class="text-[10px] font-mono text-slate-400">Build 14</span>
-          </div>
-          <h4 class="mt-2 text-sm font-bold text-white">Daily Habit Loop &amp; Bedtime Sleep Shield</h4>
-          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-            Morning Focus Pledge (8 AM), Evening Victory Digest (9 PM), automatic overnight sleep shield (11 PM - 6:30 AM), and offline AlarmManager scheduling.
           </p>
         </div>
       </div>
@@ -1282,8 +1282,8 @@
       navLinks.forEach(link => link.addEventListener('click', closeMenu));
 
       // Dynamic Release Metadata Loader & APK Download Logic
-      let currentApkUrl = 'assets/ReelNarcotics-v2.4.4-Release.apk';
-      let currentApkFileName = 'ReelNarcotics-v2.4.4-Release.apk';
+      let currentApkUrl = 'assets/ReelNarcotics-v2.4.5-Release.apk';
+      let currentApkFileName = 'ReelNarcotics-v2.4.5-Release.apk';
 
       async function loadReleaseMetadata() {
         try {
@@ -1293,10 +1293,10 @@
           if (manifest && manifest.apk) {
             let apkUrl = manifest.apk.url;
             if (!apkUrl || apkUrl.includes('github.com/Sachindrapandeyyy')) {
-              apkUrl = manifest.apk.fallbackUrl || 'assets/ReelNarcotics-v2.4.4-Release.apk';
+              apkUrl = manifest.apk.fallbackUrl || 'assets/ReelNarcotics-v2.4.5-Release.apk';
             }
             currentApkUrl = apkUrl;
-            const version = manifest.versionName || '2.4.4';
+            const version = manifest.versionName || '2.4.5';
             currentApkFileName = `ReelNarcotics-v${version}-Release.apk`;
             
             // Dynamically update all download trigger buttons

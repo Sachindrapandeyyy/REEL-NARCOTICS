@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 19,
+  "versionName": "2.4.5",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-22T21:00:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/releases/2.4.5/ReelNarcotics-v2.4.5-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11854144,
+    "sha256": "46f7c5079daf6ada9d5c1dbdab509aec351b9a4e10d19631384217d44f3e55e9"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.4.5 (Build 19) Bug Fixes & Nuclear Lock Shielding Overhaul",
+    "Nuclear Lock Immunity Fix: Added TikTok and generic short feeds to selective Nuclear Lock shields, eliminating bypass where TikTok feeds went unrestricted during Nuclear mode",
+    "TikTok Lite Support: Added detection for com.zhiliaoapp.musically.go to block TikTok Lite across all focus sessions",
+    "Boot Persistence Fix: Resolved asynchronous DataStore race condition in BootCompletedReceiver to reliably reschedule focus lock alarms on reboot",
+    "Browser URL Extraction Hardening: Prioritized dedicated address bar view IDs and eliminated false-positive body text matching",
+    "Facebook Messenger Immunity: Whitelisted active chat threads and composers in Messenger to prevent accidental interruptions while chatting",
+    "Statistics Categorization: Fixed daily statistics aggregation for Facebook Reels and TikTok blocks"
+  ]
+}
