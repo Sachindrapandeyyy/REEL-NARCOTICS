@@ -13,10 +13,10 @@
     "sha256": "14172d705d1858cd388b67b62757d59f8874d2f405a5cadb1d8ad4e5df19daf7"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.4.3 (Build 17) Surgical Player-Only Interception & Educational Search Immunity",
-    "YouTube Search Immunity: Searching Physics Wallah (PW), tutorials, and lectures is 100% immune from false kills even when results display inline Shorts shelves or #shorts tags",
-    "Surgical Player-Only Blocking: Blocking only triggers when an actual full-screen Short, Reel, or Spotlight player is actively opened or the dedicated short-form tab is selected",
-    "Instagram & Snapchat Exemption: Direct messages (DMs), explore search, camera, and standard feed remain completely accessible without friction",
+    "Reel Narcotics v2.4.3 (Build 17) Surgical Player-Only Interception & Search Feed Immunity",
+    "YouTube Search & Feed Immunity: Searching educational lectures, study playlists, and long-form tutorials is 100% protected from false-positive interruptions, even when results display inline Shorts preview carousels",
+    "Surgical Player-Only Interception: Blocking strictly triggers when an active full-screen Short, Reel, or Spotlight player is opened or the short-form tab is selected",
+    "Messaging & Direct Feeds Safe: Direct messages (Instagram DMs, Snapchat chats), search bars, user profiles, and standard timeline feeds remain fully accessible without friction",
     "100% Offline & Private: Zero telemetry, zero analytics, zero external network traffic"
   ]
 }
