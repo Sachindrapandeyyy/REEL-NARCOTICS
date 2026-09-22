@@ -9,8 +9,8 @@
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.6-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11854793,
-    "sha256": "7165e7fcff41bc4b13400f708ae948d5b03afbb4433fc6c94135195f223c4928"
+    "sizeBytes": 11854362,
+    "sha256": "19d9a3a7130f96eafeac3c4d4ff74371674fff725ccb5270f8adb2216e108983"
   },
   "releaseNotes": [
     "Reel Narcotics v2.4.6 (Build 20) Surgical Precision & Focus Shielding Fixes",
