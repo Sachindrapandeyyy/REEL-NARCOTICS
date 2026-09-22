@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 18,
+  "versionName": "2.4.4",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-22T20:30:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.4-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11853001,
+    "sha256": "9b7487e4e540eca22bd204f77adb8b0cacb0599345310a4b1eefd6d03157632a"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.4.4 (Build 18) Hardened Focus Mode & Surgical Ejection Overhaul",
+    "Hardened Shorts Detection: Fixed shelf false-positive exemption; active Shorts player layouts (including vertical pagers) are now decisively detected and intercepted",
+    "Smart Tab Ejection: Navigating directly to dedicated Shorts or Reels tabs now instantly ejects to Home Screen, breaking infinite loop traps where BACK was previously ineffective",
+    "Expanded Platform Coverage: Full support for modern Instagram clips viewer containers and updated YouTube bottom navigation layouts",
+    "Study Search Immunity: Educational searches, lecture playlists, and long-form study streams remain 100% immune from interruptions",
+    "100% Offline & Private: Zero telemetry, zero analytics, zero external network traffic"
+  ]
+}

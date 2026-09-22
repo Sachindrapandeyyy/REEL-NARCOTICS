@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://reel-narcotics.vercel.app/"><img src="https://img.shields.io/badge/Live%20Website-Visit%20Site-10B981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Site"></a>
-  <a href="assets/ReelNarcotics-v2.4.3-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v2.4.3%20Build%2017)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="assets/ReelNarcotics-v2.4.4-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v2.4.4%20Build%2018)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-0B0F19?style=for-the-badge&logo=shield&logoColor=white" alt="100% Offline">
   <img src="https://img.shields.io/badge/Multi--OEM-Certified-1E293B?style=for-the-badge&logo=android&logoColor=34D399" alt="Multi-OEM">
 </p>
@@ -24,7 +24,7 @@ Visit the live portal to explore interactive guides, OEM walkthroughs, and downl
 
 ---
 
-## 📱 Visual Showcase (v2.4.3 Production Build)
+## 📱 Visual Showcase (v2.4.4 Production Build)
 
 Live screenshots captured directly on Android:
 
@@ -35,9 +35,11 @@ Live screenshots captured directly on Android:
 
 ---
 
-## 🛡️ Key Features in v2.4.3 (Build 17)
+## 🛡️ Key Features in v2.4.4 (Build 18)
 
-* ⚡ **Surgical Player Interception**: Blocking executes strictly when an active full-screen Short, Reel, or Spotlight player is launched, leaving constructive workflows completely untouched.
+* 🛡️ **Hardened Shorts Detection**: Fixed shelf false-positive exemption; active vertical Shorts player layouts are decisively detected and intercepted.
+* ⚡ **Smart Tab Ejection**: Navigating directly to dedicated Shorts or Reels tabs now instantly ejects to Home Screen, breaking infinite loop traps where BACK was previously ineffective.
+* 📱 **Expanded Platform Coverage**: Full support for modern Instagram clips viewer containers and updated YouTube bottom navigation layouts without ID dependencies.
 * 🔍 **Search & Study Feed Immunity**: YouTube search queries, educational playlists, lectures, and tutorials never trigger false kicks, even when results display inline Shorts shelves or hashtag previews.
 * 💬 **Messaging & Feed Safety**: Full, unrestricted access to Instagram DMs, Snapchat chats, user profiles, and standard timeline feeds.
 * 🛡️ **Universal OEM Whitelist**: In-call dialers, emergency services, calculators, and clocks are permanently immune across all device manufacturers.
@@ -49,7 +51,7 @@ Live screenshots captured directly on Android:
 
 ## 📲 Download & Installation
 
-1. **Download APK**: Download [`ReelNarcotics-v2.4.3-Release.apk`](assets/ReelNarcotics-v2.4.3-Release.apk) (11.3 MB).
+1. **Download APK**: Download [`ReelNarcotics-v2.4.4-Release.apk`](assets/ReelNarcotics-v2.4.4-Release.apk) (11.3 MB).
 2. **Install**: Tap the downloaded APK. If prompted with *"Install unknown apps"*, tap **Settings → Allow from this source → Install**.
 3. **Activate**: Launch Reel Narcotics and follow the OEM-tailored setup assistant.
 
