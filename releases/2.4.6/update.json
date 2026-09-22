@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 20,
+  "versionName": "2.4.6",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-22T23:30:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.4.6-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11854793,
+    "sha256": "7165e7fcff41bc4b13400f708ae948d5b03afbb4433fc6c94135195f223c4928"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.4.6 (Build 20) Surgical Precision & Focus Shielding Fixes",
+    "Standard Focus Lock Toggle Fidelity: Standard Focus Lock and Bedtime Shield now strictly honor individual category toggles configured in Content Shield (no longer forces YouTube Shorts/Reels block if unselected)",
+    "YouTube Search & Study Immunity: Removed carousel shelf (reel_recycler) from active player IDs; searching educational content (PW / Physics Wallah, JEE, NEET, lectures) with inline Shorts shelves will never trigger false blocks",
+    "Surgical Dismissal & Anti-Launcher Dump: Feed & search shorts now dismiss cleanly via surgical BACK navigation without abruptly killing host apps (YouTube / Instagram); home screen ejection is strictly reserved for dedicated bottom navigation tabs",
+    "Instagram Stories & Explore Immunity: Decoupled 24-hour status stories (reel_viewer) and explore grid thumbnails from the Reels viewer so friends' stories are never falsely blocked",
+    "Adult Domain Pattern Hardening: BrowserUrlDetector upgraded to detect modern TLDs (.cam, .sex, .adult, .porn, .xxx) accurately",
+    "Educational App Immunity: Whitelisted Physics Wallah, Unacademy, Khan Academy, Coursera, Udemy, Doubtnut, Allen, Testbook from short-form inspection"
+  ]
+}

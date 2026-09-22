@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://reel-narcotics.vercel.app/"><img src="https://img.shields.io/badge/Live%20Website-Visit%20Site-10B981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Site"></a>
-  <a href="assets/ReelNarcotics-v2.4.5-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v2.4.5%20Build%2019)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="assets/ReelNarcotics-v2.4.6-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v2.4.6%20Build%2020)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-0B0F19?style=for-the-badge&logo=shield&logoColor=white" alt="100% Offline">
   <img src="https://img.shields.io/badge/Multi--OEM-Certified-1E293B?style=for-the-badge&logo=android&logoColor=34D399" alt="Multi-OEM">
 </p>
@@ -24,7 +24,7 @@ Visit the live portal to explore interactive guides, OEM walkthroughs, and downl
 
 ---
 
-## 📱 Visual Showcase (v2.4.5 Production Build)
+## 📱 Visual Showcase (v2.4.6 Production Build)
 
 Live screenshots captured directly on Android:
 
@@ -35,15 +35,15 @@ Live screenshots captured directly on Android:
 
 ---
 
-## 🛡️ Key Features & Fixes in v2.4.5 (Build 19)
+## 🛡️ Key Features & Fixes in v2.4.6 (Build 20)
 
-* ☢️ **Nuclear Lock TikTok Shield**: Added TikTok and generic short feeds to selective Nuclear Lock shields, eliminating bypass where TikTok feeds went unrestricted during Nuclear mode.
-* 🎵 **TikTok Lite Full Coverage**: Added package detection for TikTok Lite (`com.zhiliaoapp.musically.go`) to block TikTok Lite across all focus sessions.
-* 🔄 **Reboot Alarm Persistence**: Resolved asynchronous DataStore race condition in `BootCompletedReceiver` to reliably reschedule focus lock expiration alarms on device reboot.
-* 🛡️ **Browser URL & Chat Immunity**: Prioritized dedicated address bar view IDs to eliminate false-positive body text matching, and whitelisted Messenger chat threads and composers.
-* 📊 **Statistics Categorization**: Fixed daily statistics aggregation for Facebook Reels and TikTok blocks.
-* ⚡ **Smart Tab Ejection**: Navigating directly to dedicated Shorts or Reels tabs instantly ejects to Home Screen, breaking infinite loop traps.
-* 🔍 **Search & Study Feed Immunity**: YouTube search queries, educational playlists, lectures, and tutorials never trigger false kicks.
+* 🎯 **Standard Focus Lock Toggle Fidelity**: Standard Focus Lock and Bedtime Shield now strictly evaluate user's configured Content Shield toggles, honoring individual choices without forcing unselected feeds.
+* 📚 **YouTube Search & Study Immunity**: Removed carousel shelf (`reel_recycler`) from active player IDs; searching educational content (PW / Physics Wallah, JEE, NEET, lectures) with inline Shorts shelves will never trigger false blocks.
+* ⚡ **Surgical Dismissal & Anti-Launcher Dump**: Feed & search shorts now dismiss cleanly via surgical `BACK` navigation without abruptly killing host apps (YouTube / Instagram); home screen ejection is strictly reserved for dedicated bottom navigation tabs.
+* 📸 **Instagram Stories & Explore Immunity**: Decoupled 24-hour status stories (`reel_viewer`) and explore grid thumbnails from the Reels viewer so friends' stories are never falsely blocked.
+* 🌐 **Adult Domain Pattern Hardening**: `BrowserUrlDetector` upgraded to detect modern TLDs (`.cam`, `.sex`, `.adult`, `.porn`, `.xxx`) accurately.
+* 🎓 **Educational App Immunity**: Whitelisted Physics Wallah, Unacademy, Khan Academy, Coursera, Udemy, Doubtnut, Allen, Testbook from short-form inspection.
+* ☢️ **Selective Nuclear Lock Shield**: Armed Nuclear Lock enforces selected platforms and adult content with Device Admin anti-tamper.
 * 💬 **Messaging & Feed Safety**: Full, unrestricted access to Instagram DMs, Messenger chats, Snapchat chats, user profiles, and standard timeline feeds.
 * 🛡️ **Universal OEM Whitelist**: In-call dialers, emergency services, calculators, and clocks are permanently immune across all device manufacturers.
 * 🔒 **100% Offline & Private**: Zero telemetry, zero analytics, zero cloud accounts, and zero tracking.
@@ -52,7 +52,7 @@ Live screenshots captured directly on Android:
 
 ## 📲 Download & Installation
 
-1. **Download APK**: Download [`ReelNarcotics-v2.4.5-Release.apk`](assets/ReelNarcotics-v2.4.5-Release.apk) (11.3 MB).
+1. **Download APK**: Download [`ReelNarcotics-v2.4.6-Release.apk`](assets/ReelNarcotics-v2.4.6-Release.apk) (11.3 MB).
 2. **Install**: Tap the downloaded APK. If prompted with *"Install unknown apps"*, tap **Settings → Allow from this source → Install**.
 3. **Activate**: Launch Reel Narcotics and follow the OEM-tailored setup assistant.
 
