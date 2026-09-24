@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 26,
+  "versionName": "2.5.2",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-24T17:15:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.2-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11926242,
+    "sha256": "a32bb4f8b3d2ccac3546d7f34dc49455efa150ecf953f70bc4272b11edc4c6ea"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.5.2 (Build 26) Surgical Precision Update",
+    "Surgical Snapchat Defense: Preserves camera preview, 1-on-1 chats, friends' stories, and discovery feed; strictly intercepts and dismisses only the infinite vertical Spotlight video player",
+    "Surgical Instagram Defense: Preserves home feed posts, chats, direct messages, and user profiles; surgically intercepts only the dedicated Reels tab and vertical loop player",
+    "Facebook Newsfeed Stability: Prevents false positive exits when viewing normal News Feed posts with inline reels carousels",
+    "Real-time Consecutive State Reset: Resets interception counters immediately on clean surfaces to eliminate lingering blocks",
+    "100% On-Device & Zero Telemetry: Completely private and local evaluation with zero data collection"
+  ]
+}
