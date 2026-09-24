@@ -5,19 +5,18 @@
   "versionName": "2.5.0",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-23T14:10:00Z",
+  "releaseDate": "2026-09-24T12:45:00Z",
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.0-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11905924,
-    "sha256": "d63b68a155304a165598e56912a36f52fadbd89a41d11e8d20dbbea0d0c0463f"
+    "sizeBytes": 11925794,
+    "sha256": "f4517f32fedc3561fd93bf57ef818e9bf8e99072c706bb69721749b07210b027"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.5.0 (Build 23) App Lock Shield (Permanent & Nuclear Mode)",
-    "App Lock Engine: High-performance O(1) package blocker intercepting unauthorized apps at zero latency",
-    "Permanent 24/7 Lock: Lock distracting apps continuously with zero bypass capability",
-    "Nuclear Session Lock: Dynamically bind apps to Nuclear Mode sessions so they are blocked strictly while Nuclear Mode is engaged",
-    "Modern App Locker UI: Interactive picker with search, User/System categorization, instant toggle chips, and live metric counters",
-    "Anti-Tamper Session Protection: App Lock settings and rules are locked and protected from modification whenever a Nuclear session is active"
+    "Reel Narcotics v2.5.0 (Build 23) Comprehensive Detection & Nuclear Ejection",
+    "Instagram Lite & Threads Full Detection: Complete interception of all short video feeds in com.instagram.lite and Threads",
+    "Modern Snapchat Opera Viewer & Discover Shield: Comprehensive blocking of Spotlight, Stories, and Discover feeds",
+    "Nuclear Mode Host App Ejection: Instant 0ms ejection directly to Home Screen when armed apps are launched",
+    "App Lock Armor (Permanent 24/7 & Nuclear Mode): Full package blocking with instant ejection and anti-tamper safeguards"
   ]
 }
