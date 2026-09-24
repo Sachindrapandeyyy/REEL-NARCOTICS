@@ -5,12 +5,12 @@
   "versionName": "2.5.2",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-24T17:15:00Z",
+  "releaseDate": "2026-09-24T17:35:00Z",
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.2-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11926242,
-    "sha256": "a32bb4f8b3d2ccac3546d7f34dc49455efa150ecf953f70bc4272b11edc4c6ea"
+    "sizeBytes": 11926439,
+    "sha256": "58bf714de9cf33524704eb40b59cbfc6ee7dab25bafcc7c31f4aef9cec0dca48"
   },
   "releaseNotes": [
     "Reel Narcotics v2.5.2 (Build 26) Surgical Precision Update",
