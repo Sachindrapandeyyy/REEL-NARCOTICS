@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 23,
+  "versionCode": 24,
   "versionName": "2.5.0",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-24T12:45:00Z",
+  "releaseDate": "2026-09-24T12:55:00Z",
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.0-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11925794,
-    "sha256": "f4517f32fedc3561fd93bf57ef818e9bf8e99072c706bb69721749b07210b027"
+    "sizeBytes": 11925795,
+    "sha256": "ec6a4db9eea55dbef45ba6ba82e3f74baaa2f8372499f1975e98d156f3cacaf6"
   },
   "releaseNotes": [
     "Reel Narcotics v2.5.0 (Build 23) Comprehensive Detection & Nuclear Ejection",
