@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 23,
+  "versionCode": 24,
   "versionName": "2.5.0",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-23T14:10:00Z",
+  "releaseDate": "2026-09-24T12:55:00Z",
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.0-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11905924,
-    "sha256": "d63b68a155304a165598e56912a36f52fadbd89a41d11e8d20dbbea0d0c0463f"
+    "sizeBytes": 11925795,
+    "sha256": "ec6a4db9eea55dbef45ba6ba82e3f74baaa2f8372499f1975e98d156f3cacaf6"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.5.0 (Build 23) App Lock Shield (Permanent & Nuclear Mode)",
+    "Reel Narcotics v2.5.0 (Build 24) App Lock Shield & Comprehensive Ejection",
     "App Lock Engine: High-performance O(1) package blocker intercepting unauthorized apps at zero latency",
     "Permanent 24/7 Lock: Lock distracting apps continuously with zero bypass capability",
     "Nuclear Session Lock: Dynamically bind apps to Nuclear Mode sessions so they are blocked strictly while Nuclear Mode is engaged",
