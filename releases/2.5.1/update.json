@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 25,
+  "versionName": "2.5.1",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-24T16:00:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.1-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11926064,
+    "sha256": "6868f5427245fec927f3a10fc970f8f4f31a2682f56c38481a71b29232a20f8d"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.5.1 (Build 25) Surgical Precision & Clean UI Armor",
+    "Surgical Instagram Defense: Preserves full access to DMs, chats, normal feeds, and profiles; surgically closes only Reels tab and fullscreen video loops",
+    "Surgical Snapchat Defense: Preserves camera preview, chats, and friends' snaps; strictly targets infinite vertical Spotlight feeds",
+    "Clean UI: Fixed section header text overlap on Shields and Settings tabs",
+    "App Lock Armor (Permanent 24/7 & Nuclear Mode): Zero-bypass app blocking with anti-tamper protection during focus sprints",
+    "Offline & Zero Telemetry: 100% on-device heuristic detection with no cloud reliance"
+  ]
+}
