@@ -9,15 +9,14 @@
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.0-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11925795,
-    "sha256": "ec6a4db9eea55dbef45ba6ba82e3f74baaa2f8372499f1975e98d156f3cacaf6"
+    "sizeBytes": 11925547,
+    "sha256": "3105fdf6e98a3178226c1557526bdfb0645d215a2e493c324f62965793ceae9f"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.5.0 (Build 24) App Lock Shield & Comprehensive Ejection",
-    "App Lock Engine: High-performance O(1) package blocker intercepting unauthorized apps at zero latency",
-    "Permanent 24/7 Lock: Lock distracting apps continuously with zero bypass capability",
-    "Nuclear Session Lock: Dynamically bind apps to Nuclear Mode sessions so they are blocked strictly while Nuclear Mode is engaged",
-    "Modern App Locker UI: Interactive picker with search, User/System categorization, instant toggle chips, and live metric counters",
-    "Anti-Tamper Session Protection: App Lock settings and rules are locked and protected from modification whenever a Nuclear session is active"
+    "Reel Narcotics v2.5.0 (Build 24) Surgical Blocker & App Lock Armor",
+    "Surgical Instagram Defense: Preserves full access to DMs, chats, normal feeds, and profiles; surgically closes only Reels tab and fullscreen video loops",
+    "Surgical Snapchat Defense: Preserves camera preview, chats, and friends' snaps; strictly targets infinite vertical Spotlight feeds",
+    "App Lock Armor (Permanent 24/7 & Nuclear Mode): Zero-bypass app blocking with anti-tamper protection during focus sprints",
+    "Offline & Zero Telemetry: 100% on-device heuristic detection with no cloud reliance"
   ]
 }
