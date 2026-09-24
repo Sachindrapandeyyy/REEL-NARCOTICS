@@ -9,8 +9,8 @@
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.0-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11925713,
-    "sha256": "8370eadca12a2bcd2fff9b7d5e244885c74e6df16c75ab9d14c59ae600327078"
+    "sizeBytes": 11925604,
+    "sha256": "a5823feabfb9c3f0dfc3285ae49d225a3dd395cf2cc43ec1aed43bea083d0360"
   },
   "releaseNotes": [
     "Reel Narcotics v2.5.0 (Build 24) Surgical Blocker & App Lock Armor",
