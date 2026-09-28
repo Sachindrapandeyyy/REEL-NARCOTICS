@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 26,
-  "versionName": "2.5.2",
+  "versionCode": 27,
+  "versionName": "2.5.3",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-24T17:35:00Z",
+  "releaseDate": "2026-09-28T09:20:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.2-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.3-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11926439,
-    "sha256": "58bf714de9cf33524704eb40b59cbfc6ee7dab25bafcc7c31f4aef9cec0dca48"
+    "sizeBytes": 11929839,
+    "sha256": "428fed2b1b1eb1df5f4bed5a9a8fb4dffa23a4ebbfead01d3bfb2f7e53a62a91"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.5.2 (Build 26) Surgical Precision Update",
-    "Surgical Snapchat Defense: Preserves camera preview, 1-on-1 chats, friends' stories, and discovery feed; strictly intercepts and dismisses only the infinite vertical Spotlight video player",
-    "Surgical Instagram Defense: Preserves home feed posts, chats, direct messages, and user profiles; surgically intercepts only the dedicated Reels tab and vertical loop player",
-    "Facebook Newsfeed Stability: Prevents false positive exits when viewing normal News Feed posts with inline reels carousels",
-    "Real-time Consecutive State Reset: Resets interception counters immediately on clean surfaces to eliminate lingering blocks",
-    "100% On-Device & Zero Telemetry: Completely private and local evaluation with zero data collection"
+    "Reel Narcotics v2.5.3 (Build 27) Instant Adult Shield & Latency Elimination",
+    "Instant Zero-Delay Adult Detection: Decoupled adult evaluation pipeline allowing fast-path event and address bar inspection with sub-50ms instant ejection",
+    "Unconditional Explicit Content Shield: Eliminates safe context suppression so webpage footers (Terms of Service, Report) can no longer bypass porn blocking",
+    "Expanded OEM Browser Coverage: Full native protection for Phoenix Browser, UC Browser, Mi Browser, Oppo Browser, Vivo Browser, and all third-party browsers",
+    "Search Query Interception: Instantly intercepts and blocks explicit porn searches typed directly into browser address bars and search engines",
+    "Preserved Surgical Shields: 100% untouched surgical defense for Instagram, Snapchat camera/chats, Facebook newsfeed, and YouTube long videos"
   ]
 }
