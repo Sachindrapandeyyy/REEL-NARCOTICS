@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 28,
+  "versionName": "2.5.4",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-29T15:45:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.4-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11932118,
+    "sha256": "7086c5251929b10ca392a80193d60f52dbcc787d56068d55d1c7bc73196bc1df"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.5.4 (Build 28) Lite & Modded Variants Universal Shielding",
+    "Universal Lite App Protection: Seamlessly guards Instagram Lite and Facebook Lite using Litho node analysis without adding any redundant UI toggles",
+    "Instagram Lite Reels Interception: Instantly intercepts and closes vertical reels in Instagram Lite while keeping 1-on-1 direct chats, profiles, and feeds functional",
+    "Facebook Lite Reels Shield: Intelligently detects and closes Facebook Lite short video feeds and dedicated reels tabs while preserving newsfeed and messages",
+    "YouTube Go & Modded Coverage: Extends YouTube Shorts protection to YouTube Go, ReVanced, and Vanced while preserving search and long-form video playback",
+    "Snapchat Beta & TikTok Lite: Comprehensive coverage for Snapchat Beta Spotlight and TikTok Lite without touching the core UI"
+  ]
+}
