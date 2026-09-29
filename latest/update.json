@@ -1,23 +1,22 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 29,
-  "versionName": "2.6.0",
+  "versionCode": 30,
+  "versionName": "2.6.1",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-29T17:10:00Z",
+  "releaseDate": "2026-09-30T18:30:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.6.0-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.6.1-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11934507,
-    "sha256": "c55c3d279d4cccf36e02061530855da3a6aa3106981e2185477c40f4fb37475c"
+    "sizeBytes": 11937491,
+    "sha256": "5d5819c2dc5b8361d0f53fd6de042be337d4cd4a2bc8243f2c422e2b69c68052"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.6.0 (Build 29) Anti-Freezer & Global OEM Deep-Sleep Tamper Shield",
-    "Infinix & Transsion Freezer Interception: Surgically prevents Reel Narcotics from being added to the built-in system Freezer or desktop freeze folders during active focus lock",
-    "Samsung Deep Sleep Protection: Intercepts and blocks One UI Device Care 'Deep sleeping apps' tamper attempts when session is active",
-    "Global OEM Background Shield: Blocks background suspension across Xiaomi (Restrict background activity), Oppo/Realme (App Quick Freeze), and Vivo (iManager App Freeze)",
-    "Third-Party Freezer Defense: Intercepts Ice Box, Hail, and Shizuku process-freeze attempts while focus lock is running",
-    "100% Preserved Experience: Zero interference with regular phone features or freezing other applications when lock is inactive"
+    "Reel Narcotics v2.6.1 (Build 30) Surgical Anti-Freezer Shield for Infinix, Tecno & All OEMs",
+    "Infinix Phone Master & XOSLauncher Defense: Whitelist bypass fixed; completely intercepts Phone Master Freezer and XOS desktop freeze attempts in real-time",
+    "Sub-5ms Fast-Path Click Shield: Intercepts immediate taps on Reel Narcotics in Freezer app pickers and long-press 'Freeze' / 'To Freezer' context actions",
+    "Unconditional Anti-Freezer Defense: Active 24/7 to prevent OS suspension from terminating background accessibility protection",
+    "Zero False Positives: Smooth home screen navigation and allowing freezing of non-target apps 100% preserved"
   ]
 }
