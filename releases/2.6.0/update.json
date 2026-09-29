@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 29,
+  "versionName": "2.6.0",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-29T17:10:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.6.0-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11934507,
+    "sha256": "c55c3d279d4cccf36e02061530855da3a6aa3106981e2185477c40f4fb37475c"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.6.0 (Build 29) Anti-Freezer & Global OEM Deep-Sleep Tamper Shield",
+    "Infinix & Transsion Freezer Interception: Surgically prevents Reel Narcotics from being added to the built-in system Freezer or desktop freeze folders during active focus lock",
+    "Samsung Deep Sleep Protection: Intercepts and blocks One UI Device Care 'Deep sleeping apps' tamper attempts when session is active",
+    "Global OEM Background Shield: Blocks background suspension across Xiaomi (Restrict background activity), Oppo/Realme (App Quick Freeze), and Vivo (iManager App Freeze)",
+    "Third-Party Freezer Defense: Intercepts Ice Box, Hail, and Shizuku process-freeze attempts while focus lock is running",
+    "100% Preserved Experience: Zero interference with regular phone features or freezing other applications when lock is inactive"
+  ]
+}

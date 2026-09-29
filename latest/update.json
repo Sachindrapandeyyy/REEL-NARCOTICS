@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 28,
-  "versionName": "2.5.4",
+  "versionCode": 29,
+  "versionName": "2.6.0",
   "minimumSupportedVersionCode": 1,
   "mandatory": false,
-  "releaseDate": "2026-09-29T15:45:00Z",
+  "releaseDate": "2026-09-29T17:10:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.5.4-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.6.0-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11932118,
-    "sha256": "7086c5251929b10ca392a80193d60f52dbcc787d56068d55d1c7bc73196bc1df"
+    "sizeBytes": 11934507,
+    "sha256": "c55c3d279d4cccf36e02061530855da3a6aa3106981e2185477c40f4fb37475c"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.5.4 (Build 28) Lite & Modded Variants Universal Shielding",
-    "Universal Lite App Protection: Seamlessly guards Instagram Lite and Facebook Lite using Litho node analysis without adding any redundant UI toggles",
-    "Instagram Lite Reels Interception: Instantly intercepts and closes vertical reels in Instagram Lite while keeping 1-on-1 direct chats, profiles, and feeds functional",
-    "Facebook Lite Reels Shield: Intelligently detects and closes Facebook Lite short video feeds and dedicated reels tabs while preserving newsfeed and messages",
-    "YouTube Go & Modded Coverage: Extends YouTube Shorts protection to YouTube Go, ReVanced, and Vanced while preserving search and long-form video playback",
-    "Snapchat Beta & TikTok Lite: Comprehensive coverage for Snapchat Beta Spotlight and TikTok Lite without touching the core UI"
+    "Reel Narcotics v2.6.0 (Build 29) Anti-Freezer & Global OEM Deep-Sleep Tamper Shield",
+    "Infinix & Transsion Freezer Interception: Surgically prevents Reel Narcotics from being added to the built-in system Freezer or desktop freeze folders during active focus lock",
+    "Samsung Deep Sleep Protection: Intercepts and blocks One UI Device Care 'Deep sleeping apps' tamper attempts when session is active",
+    "Global OEM Background Shield: Blocks background suspension across Xiaomi (Restrict background activity), Oppo/Realme (App Quick Freeze), and Vivo (iManager App Freeze)",
+    "Third-Party Freezer Defense: Intercepts Ice Box, Hail, and Shizuku process-freeze attempts while focus lock is running",
+    "100% Preserved Experience: Zero interference with regular phone features or freezing other applications when lock is inactive"
   ]
 }
