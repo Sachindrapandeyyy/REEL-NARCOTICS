@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 32,
-  "versionName": "2.6.3",
+  "versionCode": 33,
+  "versionName": "2.6.4",
   "minimumSupportedVersionCode": 1,
-  "mandatory": false,
-  "releaseDate": "2026-09-30T19:40:00Z",
+  "mandatory": true,
+  "releaseDate": "2026-09-30T19:55:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.6.3-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.6.4-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11939856,
-    "sha256": "178ca5a4f6ee08c02646ed3112b4d033171f1ddb395216f27e3c3776c6f3420f"
+    "sizeBytes": 11940102,
+    "sha256": "9fe07d2315860b3832ef65a17fd233217fa2cd7782ea5492114443577f2e15b7"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.6.3 (Build 32) Bulletproof Anti-Freezer Defense & Full Tree Inspection",
-    "Full Hierarchy Child-Class Scanner: Detects in-window Folder views and shortcut overlays even when the window root is Launcher",
-    "Add to Freezer App-Picker Shield: Intercepts selection of Reel Narcotics inside multi-select app lists and freezer pickers in real-time",
-    "Zero-Bypass Nuclear Vigilance: Eliminates launcher event throttling during active Nuclear Mode and Focus Lock sessions",
-    "Event Source Node Extraction: Captures long-press and click actions on launcher views even when event.text is empty"
+    "Reel Narcotics v2.6.4 (Build 33) Hotfix: Home Screen Desktop Lockout Fix & Safe Anti-Freezer Defense",
+    "Fixed Home Screen Interception: Accurately distinguishes desktop FolderIcon from open Freezer folders so regular apps (Camera, WhatsApp, Settings, Reel Narcotics) open immediately with zero delay or lockouts",
+    "Removed Hardware Device Locks: Completely eliminated dpm.lockNow() from accessibility event processing to prevent screen lock loops and screen blackouts",
+    "Safe Anti-Freezer Eject: Uses instant home eject and dismiss actions to safely close freezer folders and app pickers without locking the device display",
+    "Targeted Action Matching: Differentiates noun labels from freeze verbs to prevent false positives when navigating the launcher workspace"
   ]
 }
