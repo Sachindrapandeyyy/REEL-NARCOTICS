@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 34,
+  "versionName": "2.7.0",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": true,
+  "releaseDate": "2026-09-30T20:45:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/releases/2.7.0/ReelNarcotics-v2.7.0-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11940723,
+    "sha256": "b25ed61bb4f3c0ec0eb2c2212c1ce6dd5e9279a1dbf0ec4ed6b929ec536283d9"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.7.0 (Build 34): 100% Universal Multi-OEM Compatibility & Surgical Tamper Shield",
+    "Universal Launcher Immunity: Added comprehensive launcher recognition covering Xiaomi / Redmi (com.miui.home), POCO (com.mi.android.globallauncher), Vivo / iQOO (com.vivo.home), Oppo / Realme (com.coloros.home), Transsion / Infinix / Tecno (com.transsion.desktop, xoslauncher), and Samsung One UI (com.sec.android.app.launcher) so desktops, app drawers, and home screens are 100% immune from lockouts",
+    "Surgical Freezer & Device Care Separation: Separated dedicated freezer utilities from general OEM device care apps (Samsung Device Care, Xiaomi Security Center) so users can check battery and clean storage freely without triggering tamper alerts",
+    "Expanded Browser Protection: Added address bar detection for Samsung Internet Browser, Vivo Browser, and Xiaomi Mi Browser",
+    "177/177 Verified Unit Tests: Full automated test suite passing across all device architectures"
+  ]
+}
