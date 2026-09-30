@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 31,
+  "versionName": "2.6.2",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-09-30T19:25:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.6.2-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11939267,
+    "sha256": "4ebd94102618f6707b904daa639f087852be806ae64f05521488f01888583bfe"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.6.2 (Build 31) Ultimate Anti-Freezer Defense & Nuclear Lock Enforcement",
+    "Nuclear & Focus Mode Freezer Ban: Completely blocks opening the Freezer folder, Phone Master Freezer, or any OEM freezer during active focus and nuclear lock",
+    "Launcher Drag & Context Interception: Real-time sub-5ms interception when long-pressing Reel Narcotics on the launcher, preventing dragging to Freezer",
+    "Sub-5ms Fast-Path Click Shield: Intercepts immediate taps on Reel Narcotics in Freezer app pickers and long-press 'Freeze' / 'To Freezer' context actions",
+    "Zero False Positives: Smooth home screen navigation and dragging non-target apps 100% preserved"
+  ]
+}
