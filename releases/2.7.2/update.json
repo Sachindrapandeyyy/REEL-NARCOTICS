@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 36,
+  "versionName": "2.7.2",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": true,
+  "releaseDate": "2026-10-02T23:20:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.7.2-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11940776,
+    "sha256": "1d44cc9f47382bcd7fdea7faa531edc291d2112c1461ed82946fd168accfc5f5"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.7.2 (Build 36): Production Feed Restoral & Universal Compatibility Hotfix",
+    "Feed Restoral: Fully restored fluid navigation and playback across Instagram, YouTube, and Snapchat. Resolved premature closing on launch.",
+    "Universal Launcher Immunity: Multi-OEM launcher desktops (Xiaomi, Vivo, Oppo, Samsung One UI, Transsion) remain 100% immune from lockouts.",
+    "Surgical Anti-Freezer Defense: Maintains hardened protection against background freezing and deep sleep tampering."
+  ]
+}
