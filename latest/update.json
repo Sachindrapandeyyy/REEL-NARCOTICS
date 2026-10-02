@@ -5,16 +5,17 @@
   "versionName": "2.7.2",
   "minimumSupportedVersionCode": 1,
   "mandatory": true,
-  "releaseDate": "2026-10-02T23:25:00Z",
+  "releaseDate": "2026-10-02T23:35:00Z",
   "apk": {
     "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.7.2-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11940773,
-    "sha256": "77eeb680d7e2638e8e39b42abc0c2287575b9bbe520018cb47505678a2ec206b"
+    "sizeBytes": 11941044,
+    "sha256": "fbeeaa36a4b36bc395fe318fdfaa05c1e75a77d49382fc47b4afb3b3826ee466"
   },
   "releaseNotes": [
     "Reel Narcotics v2.7.2 (Build 36): Production Feed Restoral & Universal Compatibility Hotfix",
     "Feed Restoral: Fully restored fluid navigation and playback across Instagram, YouTube, and Snapchat. Resolved premature closing on launch.",
+    "Accessibility Service Watchdog: Removed scroll-event flooding (typeViewScrolled) and capped IPC traversal depth to eliminate service timeouts and prevent Android's 'This service is malfunctioning' suspension.",
     "Immediate OTA Resumption: App automatically detects new releases on resume.",
     "Universal Launcher Immunity: Multi-OEM launcher desktops (Xiaomi, Vivo, Oppo, Samsung One UI, Transsion) remain 100% immune from lockouts.",
     "Surgical Anti-Freezer Defense: Maintains hardened protection against background freezing and deep sleep tampering."
