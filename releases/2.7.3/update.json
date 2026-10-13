@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 37,
+  "versionName": "2.7.3",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": true,
+  "releaseDate": "2026-10-13T03:00:00Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.7.3-Release.apk",
+    "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
+    "sizeBytes": 11944192,
+    "sha256": "f1f905f03d265d8b61f4683cda35a621519232362cab95088a84a4e52b678026"
+  },
+  "releaseNotes": [
+    "Reel Narcotics v2.7.3 (Build 37): Zero-Crash Accessibility Resilience & Shield Recovery",
+    "Zero-Crash Main Thread Guard: Sealed onAccessibilityEvent and all system global actions in bulletproof try-catch blocks to prevent Android's 'This service is malfunctioning' suspension.",
+    "Stale Node Read Immunity: Wrapped all node property accesses in runCatching to eliminate IllegalStateException on recycled UI hierarchies during rapid scrolling.",
+    "In-App Shield Health Monitor: Real-time status detection on HomeScreen immediately alerts users if Android paused the service or OEM battery managers killed the background process, offering 1-tap re-toggle and battery exemption.",
+    "Full Feed Stability: Maintains fluid, uninterrupted playback and browsing across YouTube, Instagram, and Snapchat."
+  ]
+}

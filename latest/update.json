@@ -1,23 +1,22 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 36,
-  "versionName": "2.7.2",
+  "versionCode": 37,
+  "versionName": "2.7.3",
   "minimumSupportedVersionCode": 1,
   "mandatory": true,
-  "releaseDate": "2026-10-02T23:35:00Z",
+  "releaseDate": "2026-10-13T03:00:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.7.2-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.7.3-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11941044,
-    "sha256": "fbeeaa36a4b36bc395fe318fdfaa05c1e75a77d49382fc47b4afb3b3826ee466"
+    "sizeBytes": 11944192,
+    "sha256": "f1f905f03d265d8b61f4683cda35a621519232362cab95088a84a4e52b678026"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.7.2 (Build 36): Production Feed Restoral & Universal Compatibility Hotfix",
-    "Feed Restoral: Fully restored fluid navigation and playback across Instagram, YouTube, and Snapchat. Resolved premature closing on launch.",
-    "Accessibility Service Watchdog: Removed scroll-event flooding (typeViewScrolled) and capped IPC traversal depth to eliminate service timeouts and prevent Android's 'This service is malfunctioning' suspension.",
-    "Immediate OTA Resumption: App automatically detects new releases on resume.",
-    "Universal Launcher Immunity: Multi-OEM launcher desktops (Xiaomi, Vivo, Oppo, Samsung One UI, Transsion) remain 100% immune from lockouts.",
-    "Surgical Anti-Freezer Defense: Maintains hardened protection against background freezing and deep sleep tampering."
+    "Reel Narcotics v2.7.3 (Build 37): Zero-Crash Accessibility Resilience & Shield Recovery",
+    "Zero-Crash Main Thread Guard: Sealed onAccessibilityEvent and all system global actions in bulletproof try-catch blocks to prevent Android's 'This service is malfunctioning' suspension.",
+    "Stale Node Read Immunity: Wrapped all node property accesses in runCatching to eliminate IllegalStateException on recycled UI hierarchies during rapid scrolling.",
+    "In-App Shield Health Monitor: Real-time status detection on HomeScreen immediately alerts users if Android paused the service or OEM battery managers killed the background process, offering 1-tap re-toggle and battery exemption.",
+    "Full Feed Stability: Maintains fluid, uninterrupted playback and browsing across YouTube, Instagram, and Snapchat."
   ]
 }
