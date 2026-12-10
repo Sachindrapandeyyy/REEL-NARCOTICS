@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "packageName": "com.zenith.focus",
-  "versionCode": 37,
-  "versionName": "2.7.3",
+  "versionCode": 41,
+  "versionName": "3.0.1",
   "minimumSupportedVersionCode": 1,
   "mandatory": true,
-  "releaseDate": "2026-10-13T03:00:00Z",
+  "releaseDate": "2026-12-10T19:50:00Z",
   "apk": {
-    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v2.7.3-Release.apk",
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v3.0.1-Release.apk",
     "fallbackUrl": "https://reel-narcotics.vercel.app/assets/reel-narcotics-latest.apk",
-    "sizeBytes": 11944192,
-    "sha256": "f1f905f03d265d8b61f4683cda35a621519232362cab95088a84a4e52b678026"
+    "sizeBytes": 14233441,
+    "sha256": "8cd49c367a1380ed3eef80e62f356638c4370aaded26ba1840e1cd2c30c3784f"
   },
   "releaseNotes": [
-    "Reel Narcotics v2.7.3 (Build 37): Zero-Crash Accessibility Resilience & Shield Recovery",
-    "Zero-Crash Main Thread Guard: Sealed onAccessibilityEvent and all system global actions in bulletproof try-catch blocks to prevent Android's 'This service is malfunctioning' suspension.",
-    "Stale Node Read Immunity: Wrapped all node property accesses in runCatching to eliminate IllegalStateException on recycled UI hierarchies during rapid scrolling.",
-    "In-App Shield Health Monitor: Real-time status detection on HomeScreen immediately alerts users if Android paused the service or OEM battery managers killed the background process, offering 1-tap re-toggle and battery exemption.",
-    "Full Feed Stability: Maintains fluid, uninterrupted playback and browsing across YouTube, Instagram, and Snapchat."
+    "Reel Narcotics v3.0.1 (Build 41): Focus-Only Enforcement, Infinix/XOS Anti-Freezer & Zero Payment/System Interference",
+    "Strict Lock-Gated Blocking: Apps, short-form feeds, and browser redirects only block or close when a Focus Lock or Nuclear Timer is actively running — zero unsolicited app closures when unlocked.",
+    "Infinix & XOS Freezer Bypass Defense: Blocks XOS Launcher Freezer folders, Select App picker dialogs, and PhoneMaster Freezer freeze toggles on Reel Narcotics.",
+    "Zero Payment & Developer Options Interference: Banking, UPI payment apps (GPay, PhonePe, Paytm, BHIM), keyboards, Settings, and Developer Options remain 100% accessible without stuck overlays.",
+    "Anti-Tamper Vibrate & Reboot Hardening: Eliminates continuous haptic loops in Guarded Settings screens and anchors countdown monotonic timers cleanly across reboots."
   ]
 }
