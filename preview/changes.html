@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 interface changes · Reel Narcotics Preview</title>
+<link rel="icon" href="../assets/logo.png">
+<style>
+*{box-sizing:border-box}body{background:#070a11;color:#f1f5f9;margin:0;font:16px/1.6 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:34px clamp(20px,5vw,56px) 60px}a{color:#54e4b5;text-underline-offset:4px}nav,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1em;color:#a5b4ca;font-size:14px}h1{font-size:clamp(34px,5.5vw,55px);line-height:1.13;letter-spacing:-.045em;margin:45px 0 14px}h2{margin-top:42px;color:#54e4b5;font-size:20px}p{max-width:730px;color:#bfccde}ol{list-style:none;padding:0}body{counter-reset:change}li{counter-increment:change;display:grid;grid-template-columns:32px 1fr;gap:12px;color:#bfccde;border-top:1px solid #253245;padding:16px 0}li:before{content:counter(change,decimal-leading-zero);color:#54e4b5;font-family:monospace;font-weight:bold;padding-top:3px}b{color:white}section{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:34px auto 0}img{width:100%;height:auto;display:block;border-radius:7%/3.3%}footer{margin-top:42px;padding-top:20px;border-top:1px solid #253245}
+</style>
+</head>
+<body><main>
+<nav><a href="../#ui-preview">← Reel Narcotics</a><span>Android · UI preview</span></nav>
+<h1>14 changes to the interface</h1>
+<p>Find a focus timer, choose what to block and check your progress with fewer repeated controls. The preview installs separately and uses the v3.0.0 codebase. Keep v3.0.1 stable for daily use.</p>
+<section aria-label="Android 15 simulated screens with sample data">
+<a href="home.png"><img src="home.png" alt="Home with a single duration button"></a>
+<a href="shields.png"><img src="shields.png" alt="Feed and web shield controls"></a>
+<a href="settings.png"><img src="settings.png" alt="Settings with permissions and routines"></a>
+</section>
+<p>Android 15 simulation with sample data. Select a screen to enlarge it.</p>
+<h2>Home</h2>
+<ol>
+<li><span><b>Navigation.</b> A single Guide button replaces the duplicate links. Tap the score or Insights to open history.</span></li>
+<li><span><b>Shortcuts.</b> Named rows replace the five unlabeled circles.</span></li>
+<li><span><b>Focus Lock.</b> One card shows the relevant action for choosing a duration, unlocking a regular session or extending Nuclear Mode.</span></li>
+<li><span><b>Daily score.</b> The score, blocks and estimated time saved appear together. The persistent analysis message is gone.</span></li>
+<li><span><b>Shield setup.</b> One prompt contains the Accessibility, App info and Battery settings links.</span></li>
+</ol>
+<h2>App Lock</h2>
+<ol>
+<li><span><b>Lock counts.</b> Each filter shows its total once. The filters stay hidden until you add an app.</span></li>
+<li><span><b>Batch selection.</b> Select All and Deselect All affect the visible results and keep selections from other searches.</span></li>
+<li><span><b>Google Pay.</b> The picker hides it from default browsing. Search by name to select it. Existing locks and selected entries stay visible.</span></li>
+</ol>
+<h2>Focus keys</h2>
+<ol>
+<li><span><b>QR setup.</b> The QR image appears only after you choose Create QR key. You can still enter an existing key.</span></li>
+<li><span><b>NFC setup.</b> Short instructions replace the bank card example and technical identifier. Devices without NFC skip the single-tab selector.</span></li>
+<li><span><b>Early unlock.</b> Instructions now reflect the type of key you linked. The lost-key cooldown remains available.</span></li>
+</ol>
+<h2>Shields, Insights and Settings</h2>
+<ol>
+<li><span><b>Shields.</b> Shorter headings group the feed, web and advanced switches. Extra space below the controls is gone.</span></li>
+<li><span><b>Insights.</b> The empty state reports that there are no recorded blocks. The chart, activity history and CSV export remain available.</span></li>
+<li><span><b>Settings.</b> Version information stays separate from usage stats. Open the grayscale or Device Owner setup to see and copy its ADB command.</span></li>
+</ol>
+<footer><a href="../#ui-preview">Get the preview APK</a><a href="../#changelog">Stable release notes</a><a href="SHA256SUMS.txt">Verify downloads</a></footer>
+</main></body></html>

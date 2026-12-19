@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://reel-narcotics.vercel.app/"><img src="https://img.shields.io/badge/Live%20Website-Visit%20Site-10B981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Site"></a>
-  <a href="assets/ReelNarcotics-v2.5.0-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v2.5.0%20Build%2024)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="assets/ReelNarcotics-v3.0.1-Release.apk"><img src="https://img.shields.io/badge/Download-APK%20(v3.0.1%20Build%2041)-059669?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-0B0F19?style=for-the-badge&logo=shield&logoColor=white" alt="100% Offline">
   <img src="https://img.shields.io/badge/Multi--OEM-Certified-1E293B?style=for-the-badge&logo=android&logoColor=34D399" alt="Multi-OEM">
 </p>
@@ -24,7 +24,23 @@ Visit the live portal to explore interactive guides, OEM walkthroughs, and downl
 
 ---
 
-## 📱 Visual Showcase (v2.5.0 Production Build)
+## UI preview
+
+[Try the new interface](https://reel-narcotics.vercel.app/#ui-preview) · [14 changes](https://reel-narcotics.vercel.app/preview/changes.html) · [Checksums](preview/SHA256SUMS.txt)
+
+[Reel Narcotics Preview](assets/ReelNarcotics-UI-Preview.apk) (11.7 MB) installs separately as `com.zenith.focus.preview`. It uses v3.0.0 with revised screens, separate app data and no in-app updater. The stable download and OTA manifest stay on v3.0.1 (41). Use only one shield service at a time.
+
+| Home | Shields | Settings |
+| --- | --- | --- |
+| <img width="200" src="preview/home.png" alt="Focus session controls"> | <img width="200" src="preview/shields.png" alt="Feed controls"> | <img width="200" src="preview/settings.png" alt="Permissions and routines"> |
+
+Screens rendered with sample data in an Android 15 simulation.
+
+### Reproduce the preview
+
+Extract the [UI source](preview/Reel-Narcotics-source.zip), or apply [UI-cleanup.patch](preview/UI-cleanup.patch) to [fb7a69a](https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION/tree/fb7a69ae2a2add0d67ec335aca0ddd5811dad3f1). From that project root apply [preview-build.patch](preview/preview-build.patch) and run `./gradlew :app:assemblePlayStoreRelease` with JDK 17, Android SDK 35 and no production signing credentials. The preview uses a development signature. The [original debug APK](assets/Reel-Narcotics-3.0.0-debug.apk) is intended for clean test devices only and cannot update stable installations.
+
+## 📱 Earlier screenshots (v2.5.0)
 
 Live screenshots captured directly on Android:
 
@@ -52,7 +68,7 @@ Live screenshots captured directly on Android:
 
 ## 📲 Download & Installation
 
-1. **Download APK**: Download [`ReelNarcotics-v2.5.0-Release.apk`](assets/ReelNarcotics-v2.5.0-Release.apk) (11.4 MB).
+1. **Download APK**: Download [`ReelNarcotics-v3.0.1-Release.apk`](assets/ReelNarcotics-v3.0.1-Release.apk) (13.6 MB).
 2. **Install**: Tap the downloaded APK. If prompted with *"Install unknown apps"*, tap **Settings → Allow from this source → Install**.
 3. **Activate**: Launch Reel Narcotics and follow the OEM-tailored setup assistant.
 

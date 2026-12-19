@@ -1,0 +1,2720 @@
+diff --git a/app/src/main/java/com/zenith/focus/MainActivity.kt b/app/src/main/java/com/zenith/focus/MainActivity.kt
+index db06dec27416c8acff8868c7755a047f8dbbcaeb..e14447752e1615bb31221f1d4e16579d483533d4 100644
+--- a/app/src/main/java/com/zenith/focus/MainActivity.kt
++++ b/app/src/main/java/com/zenith/focus/MainActivity.kt
+@@ -345,13 +345,9 @@ class MainActivity : ComponentActivity() {
+                                     0 -> HomeScreen(
+                                         nuclearSession = nuclearSession,
+                                         lockState = lockState,
+-                                        config = config,
+                                         isServiceConnected = isServiceConnected,
+                                         isDeviceAdminActive = isDeviceAdminActive,
+                                         todayTotalBlocks = todayTotal,
+-                                        todayShortsBlocks = todayShorts,
+-                                        todayReelsBlocks = todayReels,
+-                                        todayAdultBlocks = todayAdult,
+                                         todayImpulsesDefeated = todayImpulsesDefeated,
+                                         todayDoomscrollsBroken = todayDoomscrolls,
+                                         todayTamperAttempts = todayTamper,
+@@ -443,8 +439,6 @@ class MainActivity : ComponentActivity() {
+                                         onOpenPhysicalAnchorDialog = {
+                                             showPhysicalAnchorSetupDialog = true
+                                         },
+-                                        todayTotalBlocks = todayTotal,
+-                                        focusStreakDays = streakDays,
+                                         onShowUpdateDialog = {
+                                             userTriggeredUpdateCheck = true
+                                             updateManager.checkForUpdates()
+diff --git a/app/src/main/java/com/zenith/focus/feature/applock/AppLockScreen.kt b/app/src/main/java/com/zenith/focus/feature/applock/AppLockScreen.kt
+index a897b3de77b228aaf171b30dc8ef585a7e88ad3c..f96513cd7a2b881bb8cadadc9e4308aa45a7c4d2 100644
+--- a/app/src/main/java/com/zenith/focus/feature/applock/AppLockScreen.kt
++++ b/app/src/main/java/com/zenith/focus/feature/applock/AppLockScreen.kt
+@@ -150,22 +150,13 @@ fun AppLockScreen(
+                         )
+                     }
+                     Spacer(modifier = Modifier.width(14.dp))
+-                    Column {
+-                        Text(
+-                            text = "APPLICATION SHIELD",
+-                            color = OrbitalMint,
+-                            fontSize = 11.5.sp,
+-                            fontWeight = FontWeight.Bold,
+-                            letterSpacing = 1.2.sp
+-                        )
+-                        Text(
+-                            text = "App Lock",
+-                            color = earth.textPrimary,
+-                            fontSize = 22.sp,
+-                            fontFamily = FontFamily.Serif,
+-                            fontWeight = FontWeight.Normal
+-                        )
+-                    }
++                    Text(
++                        text = "App Lock",
++                        color = earth.textPrimary,
++                        fontSize = 22.sp,
++                        fontFamily = FontFamily.Serif,
++                        fontWeight = FontWeight.Normal
++                    )
+                 }
+ 
+                 // Master Shield Toggle
+@@ -219,78 +210,43 @@ fun AppLockScreen(
+                 Spacer(modifier = Modifier.height(14.dp))
+             }
+ 
+-            // ====================================================================
+-            // 2. 3-METRIC SUMMARY CARDS
+-            // ====================================================================
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+-            ) {
+-                MetricSummaryCard(
+-                    title = "Total Locked",
+-                    count = appLockConfig.totalCount,
+-                    accentColor = OrbitalMint,
+-                    modifier = Modifier.weight(1f)
+-                )
+-                MetricSummaryCard(
+-                    title = "Permanent",
+-                    count = appLockConfig.permanentCount,
+-                    accentColor = OrbitalAmber,
+-                    modifier = Modifier.weight(1f)
+-                )
+-                MetricSummaryCard(
+-                    title = "Nuclear",
+-                    count = appLockConfig.nuclearCount,
+-                    accentColor = OrbitalViolet,
+-                    modifier = Modifier.weight(1f)
+-                )
+-            }
+-
+-            Spacer(modifier = Modifier.height(16.dp))
+-
+-            // ====================================================================
+-            // 3. FILTER TABS (FROSTED CHIPS)
+-            // ====================================================================
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+-            ) {
+-                listOf(
+-                    "All (${appLockConfig.totalCount})",
+-                    "Permanent (${appLockConfig.permanentCount})",
+-                    "Nuclear (${appLockConfig.nuclearCount})"
+-                ).forEachIndexed { index, label ->
+-                    val isSelected = selectedTab == index
+-                    Box(
+-                        modifier = Modifier
+-                            .weight(1f)
+-                            .clip(RoundedCornerShape(14.dp))
+-                            .background(if (isSelected) Color.White else Color.White.copy(alpha = 0.50f))
+-                            .border(
+-                                1.dp,
+-                                if (isSelected) earth.textPrimary else earth.border,
+-                                RoundedCornerShape(14.dp)
++            // Filter tabs also show totals for each lock mode.
++            if (lockedList.isNotEmpty()) {
++                Row(
++                    modifier = Modifier.fillMaxWidth(),
++                    horizontalArrangement = Arrangement.spacedBy(8.dp)
++                ) {
++                    listOf(
++                        "All (${appLockConfig.totalCount})",
++                        "Permanent (${appLockConfig.permanentCount})",
++                        "Nuclear (${appLockConfig.nuclearCount})"
++                    ).forEachIndexed { index, label ->
++                        val isSelected = selectedTab == index
++                        Box(
++                            modifier = Modifier
++                                .weight(1f)
++                                .clip(RoundedCornerShape(14.dp))
++                                .background(if (isSelected) Color.White else Color.White.copy(alpha = 0.50f))
++                                .border(
++                                    1.dp,
++                                    if (isSelected) earth.textPrimary else earth.border,
++                                    RoundedCornerShape(14.dp)
++                                )
++                                .clickable { selectedTab = index }
++                                .padding(vertical = 8.dp),
++                            contentAlignment = Alignment.Center
++                        ) {
++                            Text(
++                                text = label,
++                                color = earth.textPrimary,
++                                fontSize = 11.sp,
++                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                             )
+-                            .clickable { selectedTab = index }
+-                            .padding(vertical = 8.dp),
+-                        contentAlignment = Alignment.Center
+-                    ) {
+-                        Text(
+-                            text = label,
+-                            color = earth.textPrimary,
+-                            fontSize = 11.sp,
+-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+-                        )
++                        }
+                     }
+                 }
+-            }
+-
+-            Spacer(modifier = Modifier.height(12.dp))
+ 
+-            // ====================================================================
+-            // 4. SEARCH BAR
+-            // ====================================================================
+-            if (lockedList.isNotEmpty()) {
++                Spacer(modifier = Modifier.height(12.dp))
+                 OutlinedTextField(
+                     value = searchQuery,
+                     onValueChange = { searchQuery = it },
+@@ -431,9 +387,6 @@ fun AppLockScreen(
+                         )
+                     }
+ 
+-                    item {
+-                        Spacer(modifier = Modifier.height(80.dp))
+-                    }
+                 }
+             }
+ 
+@@ -516,42 +469,6 @@ fun AppLockScreen(
+     }
+ }
+ 
+-@Composable
+-private fun MetricSummaryCard(
+-    title: String,
+-    count: Int,
+-    accentColor: Color,
+-    modifier: Modifier = Modifier
+-) {
+-    val earth = EarthTheme.colors
+-    Card(
+-        shape = RoundedCornerShape(18.dp),
+-        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.90f)),
+-        modifier = modifier.border(1.dp, earth.border, RoundedCornerShape(18.dp))
+-    ) {
+-        Column(
+-            modifier = Modifier.padding(vertical = 12.dp, horizontal = 10.dp),
+-            horizontalAlignment = Alignment.CenterHorizontally
+-        ) {
+-            Text(
+-                text = count.toString(),
+-                color = accentColor,
+-                fontSize = 22.sp,
+-                fontFamily = FontFamily.Serif,
+-                fontWeight = FontWeight.Bold
+-            )
+-            Text(
+-                text = title,
+-                color = earth.textMuted,
+-                fontSize = 10.5.sp,
+-                fontWeight = FontWeight.Medium,
+-                maxLines = 1,
+-                overflow = TextOverflow.Ellipsis
+-            )
+-        }
+-    }
+-}
+-
+ @Composable
+ private fun LockedAppCard(
+     rule: LockedAppRule,
+diff --git a/app/src/main/java/com/zenith/focus/feature/applock/AppPickerDialog.kt b/app/src/main/java/com/zenith/focus/feature/applock/AppPickerDialog.kt
+index 109a2fe5389ff528db848c430e1f73b3e4c87cc3..857b8e00678fdd612c119c8937ca5f6776f6dd62 100644
+--- a/app/src/main/java/com/zenith/focus/feature/applock/AppPickerDialog.kt
++++ b/app/src/main/java/com/zenith/focus/feature/applock/AppPickerDialog.kt
+@@ -58,7 +58,6 @@ import com.zenith.focus.core.designsystem.*
+ import com.zenith.focus.domain.model.AppLockMode
+ import com.zenith.focus.domain.model.InstalledAppInfo
+ import com.zenith.focus.domain.repository.AppLockRepository
+-import java.util.Locale
+ 
+ @Composable
+ fun AppPickerDialog(
+@@ -83,24 +82,18 @@ fun AppPickerDialog(
+         isLoading = false
+     }
+ 
+-    val filteredApps = remember(installedApps, searchQuery, filterTab) {
++    val filteredApps = remember(installedApps, searchQuery, filterTab, selectedPackages) {
+         installedApps.filter { app ->
+-            val matchesSearch = if (searchQuery.isBlank()) {
+-                true
+-            } else {
+-                app.appName.contains(searchQuery, ignoreCase = true) ||
+-                app.packageName.contains(searchQuery, ignoreCase = true)
+-            }
+-
+             val matchesFilter = when (filterTab) {
+                 1 -> !app.isSystemApp
+                 2 -> app.isSystemApp
+                 else -> true
+             }
+-
+-            matchesSearch && matchesFilter
++            matchesFilter && app.matchesPickerQuery(searchQuery, app.packageName in selectedPackages)
+         }
+     }
++    val visiblePackages = remember(filteredApps) { filteredApps.map { it.packageName }.toSet() }
++    val allVisibleSelected = visiblePackages.isNotEmpty() && selectedPackages.containsAll(visiblePackages)
+ 
+     // Warm Ivory Linen & Peach Mist Gradient Canvas
+     val canvasBrush = remember {
+@@ -153,22 +146,13 @@ fun AppPickerDialog(
+                             )
+                         }
+                         Spacer(modifier = Modifier.width(12.dp))
+-                        Column {
+-                            Text(
+-                                text = "APP LOCK SHIELD",
+-                                color = OrbitalMint,
+-                                fontSize = 11.sp,
+-                                fontWeight = FontWeight.Bold,
+-                                letterSpacing = 1.2.sp
+-                            )
+-                            Text(
+-                                text = "Select Apps to Lock",
+-                                color = earth.textPrimary,
+-                                fontSize = 20.sp,
+-                                fontFamily = FontFamily.Serif,
+-                                fontWeight = FontWeight.SemiBold
+-                            )
+-                        }
++                        Text(
++                            text = "Select apps",
++                            color = earth.textPrimary,
++                            fontSize = 20.sp,
++                            fontFamily = FontFamily.Serif,
++                            fontWeight = FontWeight.SemiBold
++                        )
+                     }
+ 
+                     if (selectedPackages.isNotEmpty()) {
+@@ -190,16 +174,7 @@ fun AppPickerDialog(
+ 
+                 Spacer(modifier = Modifier.height(16.dp))
+ 
+-                // Mode Selector Segmented Cards
+-                Text(
+-                    text = "TARGET LOCK MODE FOR SELECTED APPS:",
+-                    color = earth.textMuted,
+-                    fontSize = 10.5.sp,
+-                    fontWeight = FontWeight.Bold,
+-                    letterSpacing = 0.8.sp
+-                )
+-                Spacer(modifier = Modifier.height(6.dp))
+-
++                // Lock mode
+                 Row(
+                     modifier = Modifier.fillMaxWidth(),
+                     horizontalArrangement = Arrangement.spacedBy(10.dp)
+@@ -277,7 +252,7 @@ fun AppPickerDialog(
+                 OutlinedTextField(
+                     value = searchQuery,
+                     onValueChange = { searchQuery = it },
+-                    placeholder = { Text("Search installed apps...", fontSize = 12.5.sp, color = earth.textMuted) },
++                    placeholder = { Text("Search all installed apps", fontSize = 12.5.sp, color = earth.textMuted) },
+                     leadingIcon = {
+                         Icon(
+                             imageVector = Icons.Default.Search,
+@@ -320,7 +295,7 @@ fun AppPickerDialog(
+                     verticalAlignment = Alignment.CenterVertically
+                 ) {
+                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+-                        listOf("All", "User", "System").forEachIndexed { index, label ->
++                        listOf("Browse", "User", "System").forEachIndexed { index, label ->
+                             val isSelected = filterTab == index
+                             Box(
+                                 modifier = Modifier
+@@ -342,16 +317,16 @@ fun AppPickerDialog(
+ 
+                     // Select All / Deselect All Action
+                     Text(
+-                        text = if (selectedPackages.size == filteredApps.size && filteredApps.isNotEmpty()) "Deselect All" else "Select All (${filteredApps.size})",
++                        text = if (allVisibleSelected) "Deselect All" else "Select All (${filteredApps.size})",
+                         color = OrbitalCoral,
+                         fontSize = 11.5.sp,
+                         fontWeight = FontWeight.Bold,
+                         modifier = Modifier
+                             .clickable {
+-                                selectedPackages = if (selectedPackages.size == filteredApps.size) {
+-                                    emptySet()
++                                selectedPackages = if (allVisibleSelected) {
++                                    selectedPackages - visiblePackages
+                                 } else {
+-                                    filteredApps.map { it.packageName }.toSet()
++                                    selectedPackages + visiblePackages
+                                 }
+                             }
+                             .padding(vertical = 4.dp, horizontal = 4.dp)
+diff --git a/app/src/main/java/com/zenith/focus/feature/applock/AppPickerSearch.kt b/app/src/main/java/com/zenith/focus/feature/applock/AppPickerSearch.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..0507cbe8a35c91c99ffa84a9d0573e0cda320963
+--- /dev/null
++++ b/app/src/main/java/com/zenith/focus/feature/applock/AppPickerSearch.kt
+@@ -0,0 +1,15 @@
++package com.zenith.focus.feature.applock
++
++import com.zenith.focus.domain.model.InstalledAppInfo
++
++// Keep Google Pay out of the default list without making an existing lock or selection invisible.
++internal fun InstalledAppInfo.matchesPickerQuery(query: String, selected: Boolean): Boolean {
++    val term = query.trim()
++    val isGooglePay = packageName == "com.google.android.apps.nbu.paisa.user" ||
++        appName.equals("Google Pay", ignoreCase = true) || appName.equals("GPay", ignoreCase = true)
++    if (term.isEmpty()) return !isGooglePay || isLocked || selected
++
++    return appName.contains(term, ignoreCase = true) ||
++        packageName.contains(term, ignoreCase = true) ||
++        (isGooglePay && (term.equals("GPay", ignoreCase = true) || term.equals("Google Pay", ignoreCase = true)))
++}
+diff --git a/app/src/main/java/com/zenith/focus/feature/home/HomeScreen.kt b/app/src/main/java/com/zenith/focus/feature/home/HomeScreen.kt
+index 670fd2b24493756c376a1a945921381ce5c162cb..4cbf58008e9a1819d9f5c027599e8a7b93a945b8 100644
+--- a/app/src/main/java/com/zenith/focus/feature/home/HomeScreen.kt
++++ b/app/src/main/java/com/zenith/focus/feature/home/HomeScreen.kt
+@@ -1,123 +1,82 @@
+ package com.zenith.focus.feature.home
+ 
+-import androidx.compose.animation.core.RepeatMode
+-import androidx.compose.animation.core.animateFloat
+-import androidx.compose.animation.core.infiniteRepeatable
+-import androidx.compose.animation.core.rememberInfiniteTransition
+-import androidx.compose.animation.core.tween
+-import androidx.compose.foundation.Canvas
+ import androidx.compose.foundation.background
+-import androidx.compose.foundation.border
+ import androidx.compose.foundation.clickable
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.size
+-import androidx.compose.foundation.layout.width
++import androidx.compose.foundation.layout.*
+ import androidx.compose.foundation.rememberScrollState
+-import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.foundation.verticalScroll
+ import androidx.compose.material.icons.Icons
+-import androidx.compose.material.icons.outlined.AllInclusive
+ import androidx.compose.material.icons.outlined.Apps
+-import androidx.compose.material.icons.outlined.ArrowForward
+-import androidx.compose.material.icons.outlined.CalendarMonth
+-import androidx.compose.material.icons.outlined.Checklist
+ import androidx.compose.material.icons.outlined.ChevronRight
+-import androidx.compose.material.icons.outlined.Description
+-import androidx.compose.material.icons.outlined.Emergency
+-import androidx.compose.material.icons.outlined.GridView
+ import androidx.compose.material.icons.outlined.HelpOutline
+-import androidx.compose.material.icons.outlined.Medication
+-import androidx.compose.material3.Button
+-import androidx.compose.material3.ButtonDefaults
+-import androidx.compose.material3.Card
+-import androidx.compose.material3.CardDefaults
+-import androidx.compose.material3.Icon
+-import androidx.compose.material3.OutlinedButton
+-import androidx.compose.material3.Text
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.LaunchedEffect
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableLongStateOf
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.setValue
++import androidx.compose.material.icons.outlined.Lock
++import androidx.compose.material.icons.outlined.Shield
++import androidx.compose.material.icons.outlined.Timer
++import androidx.compose.material3.*
++import androidx.compose.runtime.*
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.clip
+-import androidx.compose.ui.draw.scale
+-import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.graphics.StrokeCap
+-import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.vector.ImageVector
+ import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.text.font.FontFamily
+ import androidx.compose.ui.text.font.FontWeight
+-import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+-import com.zenith.focus.core.designsystem.*
++import com.zenith.focus.core.designsystem.EarthTheme
++import com.zenith.focus.core.designsystem.EtherealCanvas
++import com.zenith.focus.core.designsystem.EtherealCanvasBlush
+ import com.zenith.focus.core.permission.OemNavigationManager
+ import com.zenith.focus.core.time.DateTimeUtils
+ import com.zenith.focus.domain.model.LockState
+-import com.zenith.focus.domain.model.ProtectionConfig
+ import com.zenith.focus.domain.nuclear.NuclearSession
++import com.zenith.focus.feature.stats.FocusScoreCalculator
+ import kotlinx.coroutines.delay
+-import java.util.Calendar
++
++private val secondaryText = Color(0xFF635D70)
++private val focusViolet = Color(0xFF60439E)
+ 
+ @Composable
+ fun HomeScreen(
+     nuclearSession: NuclearSession,
+     lockState: LockState,
+-    config: ProtectionConfig,
+-    isServiceConnected: Boolean = true,
+-    isDeviceAdminActive: Boolean = true,
++    isServiceConnected: Boolean,
++    isDeviceAdminActive: Boolean,
+     todayTotalBlocks: Int,
+-    todayShortsBlocks: Int,
+-    todayReelsBlocks: Int,
+-    todayAdultBlocks: Int,
+-    todayImpulsesDefeated: Int = 0,
+-    todayDoomscrollsBroken: Int = 0,
+-    todayTamperAttempts: Int = 0,
++    todayImpulsesDefeated: Int,
++    todayDoomscrollsBroken: Int,
++    todayTamperAttempts: Int,
+     focusStreakDays: Int,
+     onArmNuclearClicked: () -> Unit,
+     onStartLockClicked: () -> Unit,
+     onUnlockClicked: () -> Unit,
+     onNavigateProtection: () -> Unit,
+     onNavigateStats: () -> Unit,
+-    onEnableAccessibility: () -> Unit = {},
+-    onEnableDeviceAdmin: () -> Unit = {},
+-    onOpenGuide: () -> Unit = {},
+-    onNavigateAppLock: () -> Unit = {},
+-    lockedAppsCount: Int = 0
++    onEnableAccessibility: () -> Unit,
++    onEnableDeviceAdmin: () -> Unit,
++    onOpenGuide: () -> Unit,
++    onNavigateAppLock: () -> Unit,
++    lockedAppsCount: Int
+ ) {
+     val earth = EarthTheme.colors
+     val context = LocalContext.current
+-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
++    var now by remember(nuclearSession, lockState) { mutableLongStateOf(System.currentTimeMillis()) }
++    val isNuclearActive = nuclearSession.isCurrentlyActive(now)
++    val isRegularLocked = lockState.isCurrentlyActive(now)
+ 
+-    LaunchedEffect(Unit) {
+-        while (true) {
++    LaunchedEffect(nuclearSession, lockState) {
++        while (nuclearSession.isCurrentlyActive(now) || lockState.isCurrentlyActive(now)) {
+             delay(1000L)
+             now = System.currentTimeMillis()
+         }
+     }
+ 
+-    val isNuclearActive = nuclearSession.isCurrentlyActive(now)
+-    val isRegularLocked = lockState.isCurrentlyActive(now)
+-    val remainingNuclearMillis = nuclearSession.remainingMillis(now)
+-    val remainingLockMillis = lockState.remainingMillis(now)
+-
+     val focusMetrics = remember(todayImpulsesDefeated, todayDoomscrollsBroken, todayTotalBlocks, todayTamperAttempts, focusStreakDays, isNuclearActive) {
+         val shortFormCount = (todayTotalBlocks - todayImpulsesDefeated - todayDoomscrollsBroken - todayTamperAttempts).coerceAtLeast(0)
+-        com.zenith.focus.feature.stats.FocusScoreCalculator.calculateMetrics(
++        FocusScoreCalculator.calculateMetrics(
+             impulsesDefeated = todayImpulsesDefeated,
+             doomscrollsBroken = todayDoomscrollsBroken,
+             shortFormBlocks = shortFormCount,
+@@ -127,992 +86,190 @@ fun HomeScreen(
+         )
+     }
+ 
+-    val hour = remember { Calendar.getInstance().get(Calendar.HOUR_OF_DAY) }
+-    val greeting = remember(hour) {
+-        when (hour) {
+-            in 5..11 -> "Good morning"
+-            in 12..16 -> "Good afternoon"
+-            in 17..21 -> "Good evening"
+-            else -> "Peaceful night"
+-        }
+-    }
+-
+-    val insightSubtitle = remember(todayTotalBlocks, isNuclearActive, isRegularLocked) {
+-        when {
+-            isNuclearActive -> "Zero-bypass nuclear shield active..."
+-            isRegularLocked -> "Focus restrictions active. Staying present..."
+-            todayTotalBlocks > 0 -> "Analysing your insights • $todayTotalBlocks kicks today..."
+-            else -> "Analysing your insights..."
+-        }
+-    }
+-
+-    // Infinite breathing pulse for the Ethereal Aurora Focus Core
+-    val infiniteTransition = rememberInfiniteTransition(label = "AuroraBreathing")
+-    val pulseScale by infiniteTransition.animateFloat(
+-        initialValue = 0.94f,
+-        targetValue = 1.06f,
+-        animationSpec = infiniteRepeatable(
+-            animation = tween(durationMillis = 3600),
+-            repeatMode = RepeatMode.Reverse
+-        ),
+-        label = "PulseScale"
+-    )
+-    val pulseAlpha by infiniteTransition.animateFloat(
+-        initialValue = 0.38f,
+-        targetValue = 0.62f,
+-        animationSpec = infiniteRepeatable(
+-            animation = tween(durationMillis = 3600),
+-            repeatMode = RepeatMode.Reverse
+-        ),
+-        label = "PulseAlpha"
+-    )
+-
+-    val scrollState = rememberScrollState()
+-
+-    // Warm Ivory Linen & Peach Mist Canvas Gradient (Exact match to reference mockup)
+-    val etherealCanvasBrush = remember {
+-        Brush.verticalGradient(
+-            colors = listOf(
+-                Color(0xFFFAF7F2), // Warm ivory linen
+-                Color(0xFFFBF1E8), // Soft peach blush
+-                Color(0xFFF6EFEB)  // Ethereal warm canvas
+-            )
+-        )
+-    }
+-
+-    Box(
++    Column(
+         modifier = Modifier
+             .fillMaxSize()
+-            .background(etherealCanvasBrush)
++            .background(Brush.verticalGradient(listOf(EtherealCanvas, EtherealCanvasBlush)))
++            .verticalScroll(rememberScrollState())
++            .padding(horizontal = 20.dp, vertical = 16.dp),
++        verticalArrangement = Arrangement.spacedBy(16.dp)
+     ) {
+-        Column(
+-            modifier = Modifier
+-                .fillMaxSize()
+-                .verticalScroll(scrollState)
+-                .padding(horizontal = 22.dp, vertical = 16.dp),
+-            horizontalAlignment = Alignment.CenterHorizontally
+-        ) {
+-            // ====================================================================
+-            // 1. TOP NAVIGATION BAR: [Calendar] History  Overview [Infinity]
+-            // ====================================================================
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.SpaceBetween,
+-                verticalAlignment = Alignment.CenterVertically
+-            ) {
+-                // Left: Frosted squircle button with Calendar/Stats icon
+-                Box(
+-                    modifier = Modifier
+-                        .size(44.dp)
+-                        .clip(RoundedCornerShape(16.dp))
+-                        .background(Color.White.copy(alpha = 0.90f))
+-                        .border(1.dp, earth.border, RoundedCornerShape(16.dp))
+-                        .clickable { onNavigateStats() },
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Icon(
+-                        imageVector = Icons.Outlined.CalendarMonth,
+-                        contentDescription = "History",
+-                        tint = earth.textPrimary,
+-                        modifier = Modifier.size(20.dp)
+-                    )
+-                }
+-
+-                // Center: History & Overview Tabs
+-                Row(
+-                    verticalAlignment = Alignment.CenterVertically,
+-                    horizontalArrangement = Arrangement.Center
+-                ) {
+-                    Text(
+-                        text = "History",
+-                        color = earth.textMuted,
+-                        fontSize = 15.sp,
+-                        fontWeight = FontWeight.Medium,
+-                        modifier = Modifier
+-                            .clip(RoundedCornerShape(12.dp))
+-                            .clickable { onNavigateStats() }
+-                            .padding(horizontal = 12.dp, vertical = 6.dp)
+-                    )
+-                    Spacer(modifier = Modifier.width(10.dp))
+-                    Text(
+-                        text = "Overview",
+-                        color = earth.textPrimary,
+-                        fontSize = 15.sp,
+-                        fontWeight = FontWeight.Bold,
+-                        modifier = Modifier
+-                            .clip(RoundedCornerShape(12.dp))
+-                            .clickable { }
+-                            .padding(horizontal = 12.dp, vertical = 6.dp)
+-                    )
+-                }
+-
+-                // Right: Mindful Circular Zen/Infinity Button
+-                Box(
+-                    modifier = Modifier
+-                        .size(44.dp)
+-                        .clip(CircleShape)
+-                        .background(Color.White.copy(alpha = 0.90f))
+-                        .border(1.dp, earth.border, CircleShape)
+-                        .clickable { onOpenGuide() },
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Icon(
+-                        imageVector = Icons.Outlined.AllInclusive,
+-                        contentDescription = "Zenith Guide",
+-                        tint = earth.textPrimary,
+-                        modifier = Modifier.size(22.dp)
+-                    )
+-                }
+-            }
+-
+-            if (!isServiceConnected) {
+-                Spacer(modifier = Modifier.height(14.dp))
+-                ServiceMalfunctionWarningCard(
+-                    onReToggleClick = onEnableAccessibility,
+-                    onBatteryClick = { OemNavigationManager.openBatteryOptimization(context) }
+-                )
+-            }
+-
+-            Spacer(modifier = Modifier.height(26.dp))
+-
+-            // ====================================================================
+-            // 2. HERO: ETHEREAL AURORA FOCUS CORE (Soft Diffused Violet Gradient Orb)
+-            // ====================================================================
+-            Box(
+-                modifier = Modifier
+-                    .size(230.dp)
+-                    .clickable {
+-                        if (isRegularLocked) onUnlockClicked() else onStartLockClicked()
+-                    },
+-                contentAlignment = Alignment.Center
+-            ) {
+-                // Diffused Radial Aurora Glow Canvas
+-                Canvas(
+-                    modifier = Modifier
+-                        .size(220.dp)
+-                        .scale(pulseScale)
+-                ) {
+-                    val radius = size.minDimension / 2
+-                    val center = Offset(size.width / 2, size.height / 2)
+-
+-                    // Multi-stop ethereal violet & blush diffusion
+-                    drawCircle(
+-                        brush = Brush.radialGradient(
+-                            colors = listOf(
+-                                Color(0xFFC084FC).copy(alpha = pulseAlpha * 0.90f), // Soft lavender core
+-                                Color(0xFFDDD6FE).copy(alpha = pulseAlpha * 0.55f),
+-                                Color(0xFFFDE8E8).copy(alpha = pulseAlpha * 0.25f), // Soft peach edge
+-                                Color.Transparent
+-                            ),
+-                            center = center,
+-                            radius = radius
+-                        ),
+-                        radius = radius,
+-                        center = center
+-                    )
+-                }
+-
+-                // Real-time Countdown or Serene Core Glyph
+-                if (isNuclearActive) {
+-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+-                        Text(
+-                            text = DateTimeUtils.formatRemaining(remainingNuclearMillis),
+-                            color = earth.textPrimary,
+-                            fontSize = 32.sp,
+-                            fontFamily = FontFamily.Serif,
+-                            fontWeight = FontWeight.Bold
+-                        )
+-                        Text(
+-                            text = "NUCLEAR LOCKED",
+-                            color = earth.textPrimary.copy(alpha = 0.75f),
+-                            fontSize = 11.sp,
+-                            fontWeight = FontWeight.Bold,
+-                            letterSpacing = 1.sp
+-                        )
+-                    }
+-                } else if (isRegularLocked) {
+-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+-                        Text(
+-                            text = DateTimeUtils.formatRemaining(remainingLockMillis),
+-                            color = earth.textPrimary,
+-                            fontSize = 32.sp,
+-                            fontFamily = FontFamily.Serif,
+-                            fontWeight = FontWeight.Bold
+-                        )
+-                        Text(
+-                            text = "FOCUS ACTIVE",
+-                            color = earth.textPrimary.copy(alpha = 0.75f),
+-                            fontSize = 11.sp,
+-                            fontWeight = FontWeight.Bold,
+-                            letterSpacing = 1.sp
+-                        )
+-                    }
+-                }
+-            }
+-
+-            Spacer(modifier = Modifier.height(14.dp))
+-
+-            // ====================================================================
+-            // 3. EDITORIAL GREETING: "Good evening, Olivia!" Style
+-            // ====================================================================
++        Row(verticalAlignment = Alignment.CenterVertically) {
+             Text(
+-                text = "$greeting!",
+-                color = earth.textPrimary,
+-                fontSize = 28.sp,
++                text = "Reel Narcotics",
++                modifier = Modifier.weight(1f),
++                fontSize = 26.sp,
+                 fontFamily = FontFamily.Serif,
+-                fontWeight = FontWeight.Normal,
+-                textAlign = TextAlign.Center
++                color = earth.textPrimary
+             )
++            TextButton(onClick = onOpenGuide) {
++                Icon(Icons.Outlined.HelpOutline, contentDescription = null, tint = focusViolet, modifier = Modifier.size(18.dp))
++                Spacer(Modifier.width(6.dp))
++                Text("Guide", color = focusViolet)
++            }
++        }
+ 
+-            Spacer(modifier = Modifier.height(6.dp))
+-
+-            Text(
+-                text = insightSubtitle,
+-                color = earth.textMuted,
+-                fontSize = 13.5.sp,
+-                fontWeight = FontWeight.Normal,
+-                textAlign = TextAlign.Center
++        if (!isServiceConnected) {
++            ShieldSetup(
++                onAccessibility = onEnableAccessibility,
++                onAppInfo = { OemNavigationManager.openAppInfo(context) },
++                onBattery = { OemNavigationManager.openBatteryOptimization(context) }
+             )
++        }
+ 
+-            Spacer(modifier = Modifier.height(28.dp))
+-
+-            // ====================================================================
+-            // 4. HORIZONTAL ORBITAL STATUS PILL STRIP (Exact Match to Reference Mockup)
+-            // ====================================================================
+-            Card(
+-                shape = RoundedCornerShape(28.dp),
+-                colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.85f)),
++        Surface(shape = RoundedCornerShape(24.dp), color = Color.Transparent) {
++            Column(
+                 modifier = Modifier
+                     .fillMaxWidth()
+-                    .border(1.dp, earth.border, RoundedCornerShape(28.dp))
++                    .background(Brush.linearGradient(listOf(Color(0xFFE9DFFF), Color(0xFFFFE6DF))))
++                    .padding(20.dp),
++                verticalArrangement = Arrangement.spacedBy(12.dp)
+             ) {
+-                Row(
+-                    modifier = Modifier
+-                        .fillMaxWidth()
+-                        .padding(horizontal = 14.dp, vertical = 12.dp),
+-                    horizontalArrangement = Arrangement.SpaceBetween,
+-                    verticalAlignment = Alignment.CenterVertically
+-                ) {
+-                    // Chip 1: Amber Dot (YouTube Shorts)
+-                    OrbitalSquircleChip(
+-                        glowColor = OrbitalAmber,
+-                        type = OrbitalChipType.AMBER_DOT,
+-                        onClick = onNavigateProtection
+-                    )
+-
+-                    // Chip 2: Sky Blue Dot (Instagram Reels)
+-                    OrbitalSquircleChip(
+-                        glowColor = OrbitalSky,
+-                        type = OrbitalChipType.SKY_DOT,
+-                        onClick = onNavigateProtection
+-                    )
+-
+-                    // Chip 3: Mint Green Dot (App Lock)
+-                    OrbitalSquircleChip(
+-                        glowColor = OrbitalMint,
+-                        type = OrbitalChipType.MINT_DOT,
+-                        onClick = onNavigateAppLock
+-                    )
+-
+-                    // Chip 4: Coral Red Ring (Nuclear Mode)
+-                    OrbitalSquircleChip(
+-                        glowColor = OrbitalCoral,
+-                        type = OrbitalChipType.CORAL_RING,
+-                        onClick = onArmNuclearClicked
+-                    )
+-
+-                    // Chip 5: Violet Orbital Double Ring (Focus Streak)
+-                    OrbitalSquircleChip(
+-                        glowColor = OrbitalViolet,
+-                        type = OrbitalChipType.VIOLET_ORBITAL,
+-                        onClick = onNavigateStats
++                Row(verticalAlignment = Alignment.CenterVertically) {
++                    Icon(Icons.Outlined.Timer, contentDescription = null, tint = focusViolet)
++                    Spacer(Modifier.width(8.dp))
++                    Text(
++                        text = when {
++                            isNuclearActive -> "Nuclear Mode active"
++                            isRegularLocked -> "Focus Lock active"
++                            else -> "Focus Lock"
++                        },
++                        color = earth.textPrimary,
++                        fontSize = 19.sp,
++                        fontWeight = FontWeight.SemiBold
+                     )
+-
+-                    // Arrow Chevron '>'
+-                    Box(
+-                        modifier = Modifier
+-                            .size(38.dp)
+-                            .clip(CircleShape)
+-                            .clickable { onNavigateStats() },
+-                        contentAlignment = Alignment.Center
+-                    ) {
+-                        Icon(
+-                            imageVector = Icons.Outlined.ChevronRight,
+-                            contentDescription = "View Details",
+-                            tint = earth.textMuted,
+-                            modifier = Modifier.size(22.dp)
+-                        )
+-                    }
+                 }
+-            }
+-
+-            Spacer(modifier = Modifier.height(16.dp))
+-
+-            // ====================================================================
+-            // FOCUS SCORE & TIME RECLAIMED (OPAL-STYLE CARD)
+-            // ====================================================================
+-            Card(
+-                shape = RoundedCornerShape(22.dp),
+-                colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.90f)),
+-                modifier = Modifier
+-                    .fillMaxWidth()
+-                    .border(1.dp, earth.border, RoundedCornerShape(22.dp))
+-                    .clickable { onNavigateStats() }
+-            ) {
+-                Row(
+-                    modifier = Modifier
+-                        .fillMaxWidth()
+-                        .padding(18.dp),
+-                    verticalAlignment = Alignment.CenterVertically,
+-                    horizontalArrangement = Arrangement.SpaceBetween
+-                ) {
+-                    Column(modifier = Modifier.weight(1f)) {
+-                        Row(verticalAlignment = Alignment.CenterVertically) {
+-                            Text(
+-                                text = "DAILY FOCUS SCORE",
+-                                color = earth.forestGreen,
+-                                fontSize = 11.5.sp,
+-                                fontWeight = FontWeight.Black,
+-                                letterSpacing = 1.2.sp
+-                            )
+-                            if (isNuclearActive) {
+-                                Spacer(modifier = Modifier.width(6.dp))
+-                                Text(
+-                                    text = "☢️ +10",
+-                                    color = earth.camelOchre,
+-                                    fontSize = 11.sp,
+-                                    fontWeight = FontWeight.Bold
+-                                )
+-                            }
+-                        }
+-                        Spacer(modifier = Modifier.height(4.dp))
+-                        Row(verticalAlignment = Alignment.Bottom) {
+-                            Text(
+-                                text = "${focusMetrics.score}",
+-                                color = earth.forestDark,
+-                                fontSize = 34.sp,
+-                                fontWeight = FontWeight.Black,
+-                                lineHeight = 36.sp
+-                            )
+-                            Text(
+-                                text = "/100",
+-                                color = earth.textMuted,
+-                                fontSize = 16.sp,
+-                                fontWeight = FontWeight.SemiBold,
+-                                modifier = Modifier.padding(bottom = 4.dp, start = 2.dp)
+-                            )
+-                        }
+-                        Spacer(modifier = Modifier.height(6.dp))
+-                        Text(
+-                            text = if (focusMetrics.timeReclaimedMinutes > 0)
+-                                "⚡ ${focusMetrics.timeReclaimedMinutes} mins attention reclaimed today"
+-                            else
+-                                "⚡ Defeat impulses & lock feeds to raise score",
+-                            color = earth.textMuted,
+-                            fontSize = 12.5.sp,
+-                            fontWeight = FontWeight.Medium
+-                        )
+-                    }
+-
+-                    Box(
+-                        modifier = Modifier
+-                            .size(54.dp)
+-                            .background(
+-                                Brush.radialGradient(
+-                                    colors = listOf(
+-                                        if (focusMetrics.score >= 80) Color(0xFFE8F5E9) else Color(0xFFFFF3E0),
+-                                        Color.White
+-                                    )
+-                                ),
+-                                CircleShape
+-                            )
+-                            .border(
+-                                2.dp,
+-                                if (focusMetrics.score >= 80) Color(0xFF4CAF50) else Color(0xFFFF9800),
+-                                CircleShape
+-                            ),
+-                        contentAlignment = Alignment.Center
+-                    ) {
+-                        Text(
+-                            text = if (focusMetrics.score >= 90) "💎" else if (focusMetrics.score >= 75) "🌱" else "⚡",
+-                            fontSize = 22.sp
+-                        )
+-                    }
++                if (isNuclearActive || isRegularLocked) {
++                    val remaining = if (isNuclearActive) nuclearSession.remainingMillis(now) else lockState.remainingMillis(now)
++                    Text(
++                        text = DateTimeUtils.formatRemaining(remaining),
++                        fontSize = 34.sp,
++                        fontWeight = FontWeight.Bold,
++                        color = earth.textPrimary
++                    )
+                 }
+-            }
+-
+-            if (todayImpulsesDefeated > 0) {
+-                Spacer(modifier = Modifier.height(10.dp))
+-                Box(
+-                    modifier = Modifier
+-                        .clip(RoundedCornerShape(20.dp))
+-                        .background(Color(0xFFE8F5E9))
+-                        .border(1.dp, Color(0xFFA5D6A7), RoundedCornerShape(20.dp))
+-                        .padding(horizontal = 16.dp, vertical = 8.dp)
++                Button(
++                    onClick = when {
++                        isNuclearActive -> onArmNuclearClicked
++                        isRegularLocked -> onUnlockClicked
++                        else -> onStartLockClicked
++                    },
++                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
++                    colors = ButtonDefaults.buttonColors(containerColor = focusViolet),
++                    shape = RoundedCornerShape(14.dp)
+                 ) {
+                     Text(
+-                        text = "🌱 $todayImpulsesDefeated Impulses Defeated Today",
+-                        color = Color(0xFF2E7D32),
+-                        fontSize = 13.sp,
+-                        fontWeight = FontWeight.SemiBold
++                        when {
++                            isNuclearActive -> "Extend Nuclear Mode"
++                            isRegularLocked -> "Unlock focus session"
++                            else -> "Choose duration"
++                        }
+                     )
+                 }
+             }
++        }
+ 
+-            Spacer(modifier = Modifier.height(24.dp))
+-
+-            // ====================================================================
+-            // 5. BENTO FEATURE GRID (3-Column Layout from Reference Mockup)
+-            // ====================================================================
+-            // Row 1: Medications / Reminders / Symptoms style
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+-            ) {
+-                // Bento 1: Reel Shields (Medications style)
+-                BentoCardExact(
+-                    modifier = Modifier.weight(1f),
+-                    icon = Icons.Outlined.Medication,
+-                    title = "Shields",
+-                    subtitle = if (todayTotalBlocks > 0) "$todayTotalBlocks kicks" else "Active",
+-                    onClick = onNavigateProtection
+-                )
+-
+-                // Bento 2: Focus Lock (Reminders style)
+-                BentoCardExact(
+-                    modifier = Modifier.weight(1f),
+-                    icon = Icons.Outlined.Checklist,
+-                    title = "Focus Lock",
+-                    subtitle = if (isRegularLocked) "Enforcing" else "Start 25m",
+-                    onClick = {
+-                        if (isRegularLocked) onUnlockClicked() else onStartLockClicked()
+-                    }
+-                )
+-
+-                // Bento 3: Nuclear Mode (Symptoms & Conditions style)
+-                BentoCardExact(
+-                    modifier = Modifier.weight(1f),
+-                    icon = Icons.Outlined.Emergency,
+-                    title = "Nuclear",
+-                    subtitle = if (isNuclearActive) "Armed ☢️" else "Zero-Bypass",
+-                    onClick = onArmNuclearClicked
+-                )
+-            }
+-
+-            Spacer(modifier = Modifier.height(12.dp))
+-
+-            // Row 2: Medical / Document / Guide style
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.spacedBy(12.dp)
++        Surface(
++            modifier = Modifier.fillMaxWidth(),
++            shape = RoundedCornerShape(20.dp),
++            color = Color.White
++        ) {
++            Column(
++                modifier = Modifier
++                    .clickable(role = Role.Button, onClickLabel = "View insights", onClick = onNavigateStats)
++                    .padding(18.dp),
++                verticalArrangement = Arrangement.spacedBy(6.dp)
+             ) {
+-                // Bento 4: App Lock (Medical style)
+-                BentoCardExact(
+-                    modifier = Modifier.weight(1f),
+-                    icon = Icons.Outlined.Apps,
+-                    title = "App Lock",
+-                    subtitle = if (lockedAppsCount > 0) "$lockedAppsCount apps" else "0 apps",
+-                    onClick = onNavigateAppLock
+-                )
+-
+-                // Bento 5: Insights & Stats (Report document style)
+-                BentoCardExact(
+-                    modifier = Modifier.weight(1f),
+-                    icon = Icons.Outlined.Description,
+-                    title = "Insights",
+-                    subtitle = "Analytics",
+-                    onClick = onNavigateStats
+-                )
+-
+-                // Bento 6: Guide & Philosophy (Help style)
+-                BentoCardExact(
+-                    modifier = Modifier.weight(1f),
+-                    icon = Icons.Outlined.HelpOutline,
+-                    title = "Guide",
+-                    subtitle = "Philosophy",
+-                    onClick = onOpenGuide
+-                )
+-            }
+-
+-            Spacer(modifier = Modifier.height(24.dp))
+-
+-            // ====================================================================
+-            // 6. OEM ASSISTANT (ONLY IF PERMISSIONS MISSING)
+-            // ====================================================================
+-            if (!isServiceConnected) {
+-                val guidance = remember { OemNavigationManager.getGuidance() }
+-                Card(
+-                    shape = RoundedCornerShape(22.dp),
+-                    colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.90f)),
+-                    modifier = Modifier
+-                        .fillMaxWidth()
+-                        .border(1.dp, OrbitalCoral.copy(alpha = 0.5f), RoundedCornerShape(22.dp))
+-                ) {
+-                    Column(modifier = Modifier.padding(18.dp)) {
+-                        Row(
+-                            modifier = Modifier.fillMaxWidth(),
+-                            horizontalArrangement = Arrangement.SpaceBetween,
+-                            verticalAlignment = Alignment.CenterVertically
+-                        ) {
+-                            Text(
+-                                text = "⚡ Accessibility Shield Required",
+-                                color = earth.textPrimary,
+-                                fontSize = 14.sp,
+-                                fontWeight = FontWeight.Bold
+-                            )
+-                            Text(
+-                                text = "📱 ${guidance.brand.osSkin}",
+-                                color = OrbitalCoral,
+-                                fontSize = 11.sp,
+-                                fontWeight = FontWeight.Bold
+-                            )
+-                        }
+-
+-                        Spacer(modifier = Modifier.height(6.dp))
+-
+-                        Text(
+-                            text = "Detected ${guidance.brand.displayName}. To activate feed blocking, allow restricted settings, then toggle Accessibility ON.",
+-                            color = earth.textMuted,
+-                            fontSize = 11.5.sp,
+-                            lineHeight = 16.sp
+-                        )
+-
+-                        Spacer(modifier = Modifier.height(14.dp))
+-
+-                        Button(
+-                            onClick = onEnableAccessibility,
+-                            colors = ButtonDefaults.buttonColors(containerColor = OrbitalCoral),
+-                            shape = RoundedCornerShape(14.dp),
+-                            modifier = Modifier
+-                                .fillMaxWidth()
+-                                .height(42.dp)
+-                        ) {
+-                            Text(
+-                                text = "1. OPEN ACCESSIBILITY SETTINGS ➔",
+-                                color = Color.White,
+-                                fontSize = 11.5.sp,
+-                                fontWeight = FontWeight.Bold
+-                            )
+-                        }
+-
+-                        Spacer(modifier = Modifier.height(8.dp))
+-
+-                        Button(
+-                            onClick = { OemNavigationManager.openAppInfo(context) },
+-                            colors = ButtonDefaults.buttonColors(containerColor = earth.surfaceVariant),
+-                            shape = RoundedCornerShape(14.dp),
+-                            modifier = Modifier
+-                                .fillMaxWidth()
+-                                .height(42.dp)
+-                        ) {
+-                            Text(
+-                                text = "2. ALLOW RESTRICTED SETTINGS ➔",
+-                                color = earth.textPrimary,
+-                                fontSize = 11.5.sp,
+-                                fontWeight = FontWeight.Bold
+-                            )
+-                        }
+-                    }
++                Row(verticalAlignment = Alignment.CenterVertically) {
++                    Text("Daily focus score", modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
++                    Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = secondaryText)
+                 }
+-                Spacer(modifier = Modifier.height(16.dp))
+-            }
+-
+-            if (!isDeviceAdminActive) {
+-                Card(
+-                    shape = RoundedCornerShape(20.dp),
+-                    colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.85f)),
+-                    modifier = Modifier
+-                        .fillMaxWidth()
+-                        .border(1.dp, earth.border, RoundedCornerShape(20.dp))
+-                ) {
+-                    Row(
+-                        modifier = Modifier
+-                            .fillMaxWidth()
+-                            .padding(horizontal = 16.dp, vertical = 12.dp),
+-                        verticalAlignment = Alignment.CenterVertically,
+-                        horizontalArrangement = Arrangement.SpaceBetween
+-                    ) {
+-                        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+-                            Text(
+-                                text = "🛡️ Anti-Uninstall Armor",
+-                                color = earth.textPrimary,
+-                                fontSize = 12.5.sp,
+-                                fontWeight = FontWeight.Bold
+-                            )
+-                            Text(
+-                                text = "Prevents deleting Reel Narcotics during active Nuclear sessions.",
+-                                color = earth.textMuted,
+-                                fontSize = 10.5.sp
+-                            )
+-                        }
+-                        OutlinedButton(
+-                            onClick = onEnableDeviceAdmin,
+-                            shape = RoundedCornerShape(12.dp),
+-                            modifier = Modifier.height(34.dp)
+-                        ) {
+-                            Text("ENABLE", color = OrbitalCoral, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+-                        }
++                Row(verticalAlignment = Alignment.CenterVertically) {
++                    Text("${focusMetrics.score}", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = focusViolet)
++                    Text(" / 100", color = secondaryText)
++                    if (isNuclearActive) {
++                        Text("Nuclear +10", modifier = Modifier.padding(start = 12.dp), color = focusViolet, fontSize = 13.sp)
+                     }
+                 }
+-                Spacer(modifier = Modifier.height(16.dp))
++                Text(
++                    text = "$todayTotalBlocks blocked today  •  ${focusMetrics.timeReclaimedMinutes} min saved",
++                    color = secondaryText,
++                    fontSize = 14.sp
++                )
++                if (todayImpulsesDefeated > 0) {
++                    Text("Impulses resisted today: $todayImpulsesDefeated", color = secondaryText, fontSize = 14.sp)
++                }
+             }
++        }
+ 
+-            // ====================================================================
+-            // 7. BOTTOM QUICK FOCUS ACTION PILL (Exact Match to Mockup)
+-            // ====================================================================
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                verticalAlignment = Alignment.CenterVertically
+-            ) {
+-                // 4-Dots Grid Menu Circular Button
+-                Box(
+-                    modifier = Modifier
+-                        .size(50.dp)
+-                        .clip(CircleShape)
+-                        .background(Color.White.copy(alpha = 0.90f))
+-                        .border(1.dp, earth.border, CircleShape)
+-                        .clickable { onNavigateAppLock() },
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Icon(
+-                        imageVector = Icons.Outlined.GridView,
+-                        contentDescription = "App Lock Menu",
+-                        tint = earth.textPrimary,
+-                        modifier = Modifier.size(20.dp)
+-                    )
++        Surface(shape = RoundedCornerShape(20.dp), color = Color.White) {
++            Column {
++                HomeAction(Icons.Outlined.Shield, "Shields", "Feeds and websites", onNavigateProtection)
++                Divider(color = earth.border)
++                val appSummary = when (lockedAppsCount) {
++                    0 -> "Choose apps"
++                    1 -> "1 app selected"
++                    else -> "$lockedAppsCount apps selected"
+                 }
+-
+-                Spacer(modifier = Modifier.width(10.dp))
+-
+-                // Wide Floating Prompt Action Pill: "Ask me about your diet..." Style
+-                Box(
+-                    modifier = Modifier
+-                        .weight(1f)
+-                        .height(50.dp)
+-                        .clip(RoundedCornerShape(25.dp))
+-                        .background(Color.White.copy(alpha = 0.90f))
+-                        .border(1.dp, earth.border, RoundedCornerShape(25.dp))
+-                        .clickable {
+-                            if (isRegularLocked) onUnlockClicked() else onStartLockClicked()
+-                        }
+-                        .padding(horizontal = 18.dp),
+-                    contentAlignment = Alignment.CenterStart
+-                ) {
+-                    Row(
+-                        modifier = Modifier.fillMaxWidth(),
+-                        horizontalArrangement = Arrangement.SpaceBetween,
+-                        verticalAlignment = Alignment.CenterVertically
+-                    ) {
+-                        Text(
+-                            text = when {
+-                                isNuclearActive -> "☢️ Nuclear Lock Active..."
+-                                isRegularLocked -> "🔒 Focus Lock Active • Tap to unlock..."
+-                                else -> "Start a 25m Focus Lock session..."
+-                            },
+-                            color = earth.textMuted,
+-                            fontSize = 13.5.sp,
+-                            fontWeight = FontWeight.Normal
+-                        )
+-                        Icon(
+-                            imageVector = Icons.Outlined.ArrowForward,
+-                            contentDescription = "Start",
+-                            tint = earth.textMuted,
+-                            modifier = Modifier.size(16.dp)
+-                        )
+-                    }
++                HomeAction(Icons.Outlined.Apps, "App Lock", appSummary, onNavigateAppLock)
++                if (!isNuclearActive) {
++                    Divider(color = earth.border)
++                    HomeAction(Icons.Outlined.Lock, "Nuclear Mode", "No early unlock", onArmNuclearClicked)
+                 }
+             }
+-
+-            Spacer(modifier = Modifier.height(110.dp)) // Clearance for floating bottom nav
+         }
+-    }
+-}
+-
+-enum class OrbitalChipType {
+-    AMBER_DOT,
+-    SKY_DOT,
+-    MINT_DOT,
+-    CORAL_RING,
+-    VIOLET_ORBITAL
+-}
+-
+-/**
+- * Individual frosted squircle chip matching each orbital item in the reference mockup.
+- */
+-@Composable
+-private fun OrbitalSquircleChip(
+-    glowColor: Color,
+-    type: OrbitalChipType,
+-    onClick: () -> Unit
+-) {
+-    val earth = EarthTheme.colors
+ 
+-    Box(
+-        modifier = Modifier
+-            .size(48.dp)
+-            .clip(RoundedCornerShape(15.dp))
+-            .background(Color.White.copy(alpha = 0.75f))
+-            .border(1.dp, earth.border, RoundedCornerShape(15.dp))
+-            .clickable { onClick() },
+-        contentAlignment = Alignment.Center
+-    ) {
+-        Canvas(modifier = Modifier.size(32.dp)) {
+-            val center = Offset(size.width / 2, size.height / 2)
+-
+-            when (type) {
+-                OrbitalChipType.AMBER_DOT -> {
+-                    // Amber glowing circle + top mini accent arc
+-                    drawCircle(
+-                        brush = Brush.radialGradient(
+-                            colors = listOf(glowColor, glowColor.copy(alpha = 0.3f), Color.Transparent),
+-                            center = center,
+-                            radius = 14.dp.toPx()
+-                        ),
+-                        radius = 14.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawCircle(
+-                        color = glowColor,
+-                        radius = 5.5.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawArc(
+-                        color = glowColor.copy(alpha = 0.7f),
+-                        startAngle = 210f,
+-                        sweepAngle = 60f,
+-                        useCenter = false,
+-                        topLeft = Offset(center.x - 10.dp.toPx(), center.y - 13.dp.toPx()),
+-                        size = androidx.compose.ui.geometry.Size(20.dp.toPx(), 20.dp.toPx()),
+-                        style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
+-                    )
+-                }
+-                OrbitalChipType.SKY_DOT -> {
+-                    // Sky blue glowing dot + tiny coral accent dot at top right
+-                    drawCircle(
+-                        brush = Brush.radialGradient(
+-                            colors = listOf(glowColor, glowColor.copy(alpha = 0.25f), Color.Transparent),
+-                            center = center,
+-                            radius = 14.dp.toPx()
+-                        ),
+-                        radius = 14.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawCircle(
+-                        color = glowColor,
+-                        radius = 5.5.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawCircle(
+-                        color = OrbitalCoral,
+-                        radius = 2.5.dp.toPx(),
+-                        center = Offset(center.x + 8.dp.toPx(), center.y - 8.dp.toPx())
+-                    )
+-                }
+-                OrbitalChipType.MINT_DOT -> {
+-                    // Mint green glowing dot + subtle top arc
+-                    drawCircle(
+-                        brush = Brush.radialGradient(
+-                            colors = listOf(glowColor, glowColor.copy(alpha = 0.25f), Color.Transparent),
+-                            center = center,
+-                            radius = 14.dp.toPx()
+-                        ),
+-                        radius = 14.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawCircle(
+-                        color = glowColor,
+-                        radius = 5.5.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawArc(
+-                        color = glowColor.copy(alpha = 0.6f),
+-                        startAngle = 230f,
+-                        sweepAngle = 70f,
+-                        useCenter = false,
+-                        topLeft = Offset(center.x - 10.dp.toPx(), center.y - 12.dp.toPx()),
+-                        size = androidx.compose.ui.geometry.Size(20.dp.toPx(), 20.dp.toPx()),
+-                        style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round)
+-                    )
+-                }
+-                OrbitalChipType.CORAL_RING -> {
+-                    // Coral red circular ring
+-                    drawCircle(
+-                        color = glowColor.copy(alpha = 0.15f),
+-                        radius = 12.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawCircle(
+-                        color = glowColor,
+-                        radius = 10.5.dp.toPx(),
+-                        center = center,
+-                        style = Stroke(width = 2.4.dp.toPx(), cap = StrokeCap.Round)
+-                    )
+-                }
+-                OrbitalChipType.VIOLET_ORBITAL -> {
+-                    // Violet orbital double ring with inner core
+-                    drawCircle(
+-                        color = glowColor.copy(alpha = 0.20f),
+-                        radius = 12.dp.toPx(),
+-                        center = center
+-                    )
+-                    drawCircle(
+-                        color = glowColor,
+-                        radius = 11.dp.toPx(),
+-                        center = center,
+-                        style = Stroke(width = 2.dp.toPx())
+-                    )
+-                    drawCircle(
+-                        color = glowColor,
+-                        radius = 4.dp.toPx(),
+-                        center = center
+-                    )
+-                }
++        if (!isDeviceAdminActive) {
++            OutlinedButton(onClick = onEnableDeviceAdmin, modifier = Modifier.fillMaxWidth()) {
++                Text("Enable uninstall protection", color = focusViolet)
+             }
+         }
+     }
+ }
+ 
+-/**
+- * Bento card matching the exact cards from reference mockup (Medications, Reminders, Symptoms).
+- */
+ @Composable
+-private fun BentoCardExact(
+-    modifier: Modifier = Modifier,
+-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+-    title: String,
+-    subtitle: String,
+-    onClick: () -> Unit
+-) {
+-    val earth = EarthTheme.colors
+-
+-    Card(
+-        shape = RoundedCornerShape(18.dp),
+-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFAF6F0).copy(alpha = 0.90f)),
+-        modifier = modifier
+-            .height(110.dp)
+-            .border(1.dp, earth.border, RoundedCornerShape(18.dp))
+-            .clickable { onClick() }
++private fun HomeAction(icon: ImageVector, title: String, detail: String, onClick: () -> Unit) {
++    Row(
++        modifier = Modifier
++            .fillMaxWidth()
++            .clickable(role = Role.Button, onClick = onClick)
++            .padding(horizontal = 18.dp, vertical = 13.dp),
++        verticalAlignment = Alignment.CenterVertically,
++        horizontalArrangement = Arrangement.spacedBy(14.dp)
+     ) {
+-        Column(
+-            modifier = Modifier
+-                .fillMaxSize()
+-                .padding(14.dp),
+-            verticalArrangement = Arrangement.SpaceBetween
+-        ) {
+-            // Top-left line icon
+-            Icon(
+-                imageVector = icon,
+-                contentDescription = title,
+-                tint = earth.textPrimary,
+-                modifier = Modifier.size(22.dp)
+-            )
+-
+-            // Bottom-left title and subtitle
+-            Column {
+-                Text(
+-                    text = title,
+-                    color = earth.textPrimary,
+-                    fontSize = 12.5.sp,
+-                    fontWeight = FontWeight.Bold,
+-                    lineHeight = 15.sp
+-                )
+-                Text(
+-                    text = subtitle,
+-                    color = earth.textMuted,
+-                    fontSize = 10.5.sp,
+-                    fontWeight = FontWeight.Normal,
+-                    lineHeight = 13.sp
+-                )
+-            }
++        Icon(icon, contentDescription = null, tint = focusViolet)
++        Column(modifier = Modifier.weight(1f)) {
++            Text(title, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
++            Text(detail, color = secondaryText, fontSize = 13.sp)
+         }
++        Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = secondaryText)
+     }
+ }
+ 
+ @Composable
+-fun ServiceMalfunctionWarningCard(
+-    onReToggleClick: () -> Unit,
+-    onBatteryClick: () -> Unit,
+-    modifier: Modifier = Modifier
+-) {
+-    Card(
+-        shape = RoundedCornerShape(20.dp),
+-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFEF2F2)),
+-        modifier = modifier
+-            .fillMaxWidth()
+-            .border(1.5.dp, Color(0xFFF87171), RoundedCornerShape(20.dp))
+-    ) {
+-        Column(modifier = Modifier.padding(16.dp)) {
+-            Row(
+-                verticalAlignment = Alignment.CenterVertically,
+-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+-            ) {
+-                Text(text = "⚠️", fontSize = 18.sp)
+-                Text(
+-                    text = "SHIELD SERVICE INACTIVE",
+-                    color = Color(0xFFB91C1C),
+-                    fontSize = 12.sp,
+-                    fontWeight = FontWeight.Bold,
+-                    letterSpacing = 0.5.sp
+-                )
+-            }
+-
+-            Spacer(modifier = Modifier.height(6.dp))
+-
++private fun ShieldSetup(onAccessibility: () -> Unit, onAppInfo: () -> Unit, onBattery: () -> Unit) {
++    val guidance = remember { OemNavigationManager.getGuidance() }
++    Surface(shape = RoundedCornerShape(20.dp), color = Color(0xFFFFEDE8)) {
++        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
++            Text("Accessibility Shield is off", color = Color(0xFF982A20), fontWeight = FontWeight.Bold)
+             Text(
+-                text = "Android paused the shield or the background process was killed by battery saver. To fix in 10 seconds:",
+-                color = Color(0xFF7F1D1D),
+-                fontSize = 12.sp,
+-                lineHeight = 16.sp
++                "Enable Reel Narcotics in Accessibility. If it’s already on, switch it off and on again.",
++                fontSize = 14.sp
+             )
+-
+-            Spacer(modifier = Modifier.height(6.dp))
+-
++            Button(
++                onClick = onAccessibility,
++                modifier = Modifier.fillMaxWidth(),
++                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA53126))
++            ) { Text("Open Accessibility") }
+             Text(
+-                text = "1. Tap 'Re-toggle Shield' below\n2. Turn switch OFF, then ON\n3. Tap 'Unrestricted Battery' to prevent auto-kill",
+-                color = Color(0xFF991B1B),
+-                fontSize = 11.5.sp,
+-                lineHeight = 16.sp,
+-                fontWeight = FontWeight.Medium
++                "On ${guidance.brand.displayName}, allow restricted settings in App info if needed. Set battery usage to unrestricted if the shield keeps stopping.",
++                fontSize = 13.sp,
++                color = secondaryText
+             )
+-
+-            Spacer(modifier = Modifier.height(12.dp))
+-
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+-            ) {
+-                Button(
+-                    onClick = onReToggleClick,
+-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626)),
+-                    shape = RoundedCornerShape(12.dp),
+-                    modifier = Modifier
+-                        .weight(1f)
+-                        .height(38.dp)
+-                ) {
+-                    Text(
+-                        text = "🔄 Re-toggle Shield",
+-                        color = Color.White,
+-                        fontSize = 11.sp,
+-                        fontWeight = FontWeight.Bold
+-                    )
+-                }
+-
+-                OutlinedButton(
+-                    onClick = onBatteryClick,
+-                    shape = RoundedCornerShape(12.dp),
+-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF991B1B)),
+-                    modifier = Modifier
+-                        .weight(1f)
+-                        .height(38.dp)
+-                ) {
+-                    Text(
+-                        text = "⚡ Battery Exemption",
+-                        fontSize = 10.5.sp,
+-                        fontWeight = FontWeight.Bold
+-                    )
+-                }
++            Row {
++                TextButton(onClick = onAppInfo, modifier = Modifier.weight(1f)) { Text("App info", color = focusViolet) }
++                TextButton(onClick = onBattery, modifier = Modifier.weight(1f)) { Text("Battery settings", color = focusViolet) }
+             }
+         }
+     }
+ }
+-
+diff --git a/app/src/main/java/com/zenith/focus/feature/physical/PhysicalAnchorSetupDialog.kt b/app/src/main/java/com/zenith/focus/feature/physical/PhysicalAnchorSetupDialog.kt
+index 220eb319b8d16face4c0ce5d2f228806662e349f..a59d3becc9fb39308802f7f9e89b698f568cd3f0 100644
+--- a/app/src/main/java/com/zenith/focus/feature/physical/PhysicalAnchorSetupDialog.kt
++++ b/app/src/main/java/com/zenith/focus/feature/physical/PhysicalAnchorSetupDialog.kt
+@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
++import androidx.compose.foundation.layout.widthIn
+ import androidx.compose.foundation.rememberScrollState
+ import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+@@ -51,6 +52,7 @@ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.ui.window.Dialog
++import androidx.compose.ui.window.DialogProperties
+ import com.zenith.focus.core.designsystem.EarthTheme
+ import com.zenith.focus.domain.model.ProtectionConfig
+ 
+@@ -72,28 +74,29 @@ fun PhysicalAnchorSetupDialog(
+     LaunchedEffect(scannedNfcTagHash) {
+         if (!scannedNfcTagHash.isNullOrBlank()) {
+             onSaveNfcHash(scannedNfcTagHash)
+-            Toast.makeText(context, "✓ NFC Card registered successfully as focus key!", Toast.LENGTH_SHORT).show()
++            Toast.makeText(context, "NFC key linked", Toast.LENGTH_SHORT).show()
+             onClearScannedNfcTag()
+         }
+     }
+ 
+     var selectedTab by remember { mutableIntStateOf(if (isNfcSupported) 0 else 1) } // 0 = NFC, 1 = QR
+ 
+-    // QR state
+-    var generatedPayload by remember { mutableStateOf(PhysicalAnchorManager.generateZenithAnchorPayload()) }
+-    var qrBitmap by remember(generatedPayload) {
+-        mutableStateOf(QrCodeGenerator.generateQrBitmap(generatedPayload, 320))
+-    }
++    var generatedPayload by remember { mutableStateOf<String?>(null) }
+     var manualQrInput by remember { mutableStateOf("") }
+ 
+     val hasRegisteredNfc = config.nfcAnchorHash.isNotBlank()
+     val hasRegisteredQr = config.qrAnchorHash.isNotBlank()
+ 
+-    Dialog(onDismissRequest = onDismiss) {
++    Dialog(
++        onDismissRequest = onDismiss,
++        properties = DialogProperties(usePlatformDefaultWidth = false)
++    ) {
+         Surface(
+             shape = RoundedCornerShape(24.dp),
+             color = earth.surfaceSoft,
+             modifier = Modifier
++                .padding(24.dp)
++                .widthIn(max = 420.dp)
+                 .fillMaxWidth()
+                 .border(1.dp, earth.border, RoundedCornerShape(24.dp))
+         ) {
+@@ -103,24 +106,15 @@ fun PhysicalAnchorSetupDialog(
+                     .verticalScroll(rememberScrollState()),
+                 horizontalAlignment = Alignment.CenterHorizontally
+             ) {
+-                // Header
+-                Text(
+-                    text = "🧱 PHYSICAL ANCHOR LOCK",
+-                    color = earth.forestGreen,
+-                    fontSize = 12.sp,
+-                    fontWeight = FontWeight.Black,
+-                    letterSpacing = 1.2.sp
+-                )
+-                Spacer(modifier = Modifier.height(4.dp))
+                 Text(
+-                    text = "DIY Hardware Key",
++                    text = "Physical focus key",
+                     color = earth.forestDark,
+                     fontSize = 20.sp,
+                     fontWeight = FontWeight.Bold
+                 )
+                 Spacer(modifier = Modifier.height(6.dp))
+                 Text(
+-                    text = "Turn any physical object into a focus lock key. Requires tapping your card or scanning your QR key to unlock early.",
++                    text = "Link a key to unlock a focus session early.",
+                     color = earth.textMuted,
+                     fontSize = 12.5.sp,
+                     textAlign = TextAlign.Center,
+@@ -129,16 +123,16 @@ fun PhysicalAnchorSetupDialog(
+ 
+                 Spacer(modifier = Modifier.height(18.dp))
+ 
+-                // Mode Tabs
+-                Row(
+-                    modifier = Modifier
+-                        .fillMaxWidth()
+-                        .clip(RoundedCornerShape(12.dp))
+-                        .background(earth.surfaceVariant)
+-                        .padding(4.dp),
+-                    horizontalArrangement = Arrangement.SpaceEvenly
+-                ) {
+-                    if (isNfcSupported) {
++                if (isNfcSupported) {
++                    // Mode Tabs
++                    Row(
++                        modifier = Modifier
++                            .fillMaxWidth()
++                            .clip(RoundedCornerShape(12.dp))
++                            .background(earth.surfaceVariant)
++                            .padding(4.dp),
++                        horizontalArrangement = Arrangement.SpaceEvenly
++                    ) {
+                         Box(
+                             modifier = Modifier
+                                 .weight(1f)
+@@ -157,43 +151,43 @@ fun PhysicalAnchorSetupDialog(
+                                 )
+                                 Spacer(modifier = Modifier.width(4.dp))
+                                 Text(
+-                                    text = "NFC Card",
++                                    text = "NFC key",
+                                     color = if (selectedTab == 0) earth.forestDark else earth.textMuted,
+                                     fontSize = 13.sp,
+                                     fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Medium
+                                 )
+                             }
+                         }
+-                    }
+ 
+-                    Box(
+-                        modifier = Modifier
+-                            .weight(1f)
+-                            .clip(RoundedCornerShape(10.dp))
+-                            .background(if (selectedTab == 1) Color.White else Color.Transparent)
+-                            .clickable { selectedTab = 1 }
+-                            .padding(vertical = 8.dp),
+-                        contentAlignment = Alignment.Center
+-                    ) {
+-                        Row(verticalAlignment = Alignment.CenterVertically) {
+-                            Icon(
+-                                imageVector = Icons.Outlined.QrCode,
+-                                contentDescription = "QR",
+-                                tint = if (selectedTab == 1) earth.forestDark else earth.textMuted,
+-                                modifier = Modifier.size(16.dp)
+-                            )
+-                            Spacer(modifier = Modifier.width(4.dp))
+-                            Text(
+-                                text = "QR Anchor",
+-                                color = if (selectedTab == 1) earth.forestDark else earth.textMuted,
+-                                fontSize = 13.sp,
+-                                fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Medium
+-                            )
++                        Box(
++                            modifier = Modifier
++                                .weight(1f)
++                                .clip(RoundedCornerShape(10.dp))
++                                .background(if (selectedTab == 1) Color.White else Color.Transparent)
++                                .clickable { selectedTab = 1 }
++                                .padding(vertical = 8.dp),
++                            contentAlignment = Alignment.Center
++                        ) {
++                            Row(verticalAlignment = Alignment.CenterVertically) {
++                                Icon(
++                                    imageVector = Icons.Outlined.QrCode,
++                                    contentDescription = "QR",
++                                    tint = if (selectedTab == 1) earth.forestDark else earth.textMuted,
++                                    modifier = Modifier.size(16.dp)
++                                )
++                                Spacer(modifier = Modifier.width(4.dp))
++                                Text(
++                                    text = "QR key",
++                                    color = if (selectedTab == 1) earth.forestDark else earth.textMuted,
++                                    fontSize = 13.sp,
++                                    fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Medium
++                                )
++                            }
+                         }
+                     }
+-                }
+ 
+-                Spacer(modifier = Modifier.height(18.dp))
++                    Spacer(modifier = Modifier.height(18.dp))
++                }
+ 
+                 if (selectedTab == 0 && isNfcSupported) {
+                     // NFC SECTION
+@@ -214,7 +208,7 @@ fun PhysicalAnchorSetupDialog(
+                     Spacer(modifier = Modifier.height(12.dp))
+ 
+                     Text(
+-                        text = if (hasRegisteredNfc) "✓ NFC Card Linked" else "Ready to Link Card",
++                        text = if (hasRegisteredNfc) "NFC key linked" else "Ready to link a key",
+                         color = earth.forestDark,
+                         fontSize = 15.sp,
+                         fontWeight = FontWeight.Bold
+@@ -223,7 +217,7 @@ fun PhysicalAnchorSetupDialog(
+                     Spacer(modifier = Modifier.height(6.dp))
+ 
+                     Text(
+-                        text = "Hold any transit card, college badge, or bank card against the back of this phone while on this screen.",
++                        text = "Hold an NFC tag or transit pass against the back of your phone.",
+                         color = earth.textMuted,
+                         fontSize = 12.sp,
+                         textAlign = TextAlign.Center,
+@@ -231,77 +225,82 @@ fun PhysicalAnchorSetupDialog(
+                     )
+ 
+                     if (hasRegisteredNfc) {
+-                        Spacer(modifier = Modifier.height(12.dp))
+-                        Text(
+-                            text = "SHA-256: ${config.nfcAnchorHash.take(12)}... (Raw ID never stored)",
+-                            color = earth.textMuted,
+-                            fontSize = 11.sp
+-                        )
+                         Spacer(modifier = Modifier.height(8.dp))
+                         OutlinedButton(
+                             onClick = { onSaveNfcHash("") },
+                             shape = RoundedCornerShape(10.dp),
+                             modifier = Modifier.height(34.dp)
+                         ) {
+-                            Text(text = "Unlink NFC Card", fontSize = 11.sp, color = earth.camelOchre)
++                            Text(text = "Unlink NFC key", fontSize = 11.sp, color = earth.camelOchre)
+                         }
+                     }
+                 } else {
+-                    // QR SECTION
+-                    if (qrBitmap != null) {
+-                        Box(
+-                            modifier = Modifier
+-                                .size(160.dp)
+-                                .background(Color.White, RoundedCornerShape(12.dp))
+-                                .border(1.dp, earth.border, RoundedCornerShape(12.dp))
+-                                .padding(8.dp),
+-                            contentAlignment = Alignment.Center
++                    val payload = generatedPayload
++                    if (payload == null) {
++                        OutlinedButton(
++                            onClick = { generatedPayload = PhysicalAnchorManager.generateZenithAnchorPayload() },
++                            modifier = Modifier.fillMaxWidth()
+                         ) {
+-                            Image(
+-                                bitmap = qrBitmap!!.asImageBitmap(),
+-                                contentDescription = "Zenith Anchor QR Code",
+-                                modifier = Modifier.fillMaxWidth()
+-                            )
++                            Text("Create QR key")
++                        }
++                        Spacer(modifier = Modifier.height(12.dp))
++                    } else {
++                        val qrBitmap = remember(payload) { QrCodeGenerator.generateQrBitmap(payload, 320) }
++                        if (qrBitmap != null) {
++                            Box(
++                                modifier = Modifier
++                                    .size(160.dp)
++                                    .background(Color.White, RoundedCornerShape(12.dp))
++                                    .border(1.dp, earth.border, RoundedCornerShape(12.dp))
++                                    .padding(8.dp),
++                                contentAlignment = Alignment.Center
++                            ) {
++                                Image(
++                                    bitmap = qrBitmap.asImageBitmap(),
++                                    contentDescription = "Focus key QR code",
++                                    modifier = Modifier.fillMaxWidth()
++                                )
++                            }
+                         }
+-                    }
+ 
+-                    Spacer(modifier = Modifier.height(12.dp))
++                        Spacer(modifier = Modifier.height(12.dp))
+ 
+-                    Row(
+-                        verticalAlignment = Alignment.CenterVertically,
+-                        horizontalArrangement = Arrangement.Center
+-                    ) {
+-                        Button(
+-                            onClick = {
+-                                val hash = PhysicalAnchorManager.hashString(generatedPayload)
+-                                onSaveQrHash(hash)
+-                                clipboardManager.setText(AnnotatedString(generatedPayload))
+-                                Toast.makeText(context, "QR Anchor registered & payload copied!", Toast.LENGTH_SHORT).show()
+-                            },
+-                            colors = ButtonDefaults.buttonColors(containerColor = earth.forestGreen),
+-                            shape = RoundedCornerShape(10.dp),
+-                            modifier = Modifier.height(38.dp)
++                        Row(
++                            verticalAlignment = Alignment.CenterVertically,
++                            horizontalArrangement = Arrangement.Center
+                         ) {
+-                            Text(text = "Register This QR", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+-                        }
++                            Button(
++                                onClick = {
++                                    val hash = PhysicalAnchorManager.hashString(payload)
++                                    onSaveQrHash(hash)
++                                    clipboardManager.setText(AnnotatedString(payload))
++                                    Toast.makeText(context, "QR key linked and copied", Toast.LENGTH_SHORT).show()
++                                },
++                                colors = ButtonDefaults.buttonColors(containerColor = earth.forestGreen),
++                                shape = RoundedCornerShape(10.dp),
++                                modifier = Modifier.height(38.dp)
++                            ) {
++                                Text(text = "Link and copy", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
++                            }
+ 
+-                        Spacer(modifier = Modifier.width(8.dp))
++                            Spacer(modifier = Modifier.width(8.dp))
+ 
+-                        OutlinedButton(
+-                            onClick = {
+-                                generatedPayload = PhysicalAnchorManager.generateZenithAnchorPayload()
+-                            },
+-                            shape = RoundedCornerShape(10.dp),
+-                            modifier = Modifier.height(38.dp)
+-                        ) {
+-                            Icon(imageVector = Icons.Outlined.Refresh, contentDescription = "Regenerate", modifier = Modifier.size(16.dp))
++                            OutlinedButton(
++                                onClick = {
++                                    generatedPayload = PhysicalAnchorManager.generateZenithAnchorPayload()
++                                },
++                                shape = RoundedCornerShape(10.dp),
++                                modifier = Modifier.height(38.dp)
++                            ) {
++                                Icon(imageVector = Icons.Outlined.Refresh, contentDescription = "Regenerate", modifier = Modifier.size(16.dp))
++                            }
+                         }
+-                    }
+ 
+-                    Spacer(modifier = Modifier.height(12.dp))
++                        Spacer(modifier = Modifier.height(12.dp))
++                    }
+ 
+                     Text(
+-                        text = "Or enter existing QR text / code payload:",
++                        text = "Or enter the text of an existing QR key",
+                         color = earth.textMuted,
+                         fontSize = 11.5.sp
+                     )
+@@ -311,7 +310,7 @@ fun PhysicalAnchorSetupDialog(
+                     OutlinedTextField(
+                         value = manualQrInput,
+                         onValueChange = { manualQrInput = it },
+-                        placeholder = { Text("e.g. tape a QR on your fridge", fontSize = 12.sp) },
++                        placeholder = { Text("QR key text", fontSize = 12.sp) },
+                         modifier = Modifier.fillMaxWidth(),
+                         singleLine = true,
+                         shape = RoundedCornerShape(10.dp)
+@@ -323,20 +322,20 @@ fun PhysicalAnchorSetupDialog(
+                             onClick = {
+                                 val hash = PhysicalAnchorManager.hashString(manualQrInput)
+                                 onSaveQrHash(hash)
+-                                Toast.makeText(context, "Custom QR payload registered!", Toast.LENGTH_SHORT).show()
++                                Toast.makeText(context, "QR key linked", Toast.LENGTH_SHORT).show()
+                             },
+                             colors = ButtonDefaults.buttonColors(containerColor = earth.camelOchre),
+                             shape = RoundedCornerShape(10.dp),
+                             modifier = Modifier.fillMaxWidth().height(38.dp)
+                         ) {
+-                            Text(text = "Link Custom QR Payload", fontSize = 12.sp, color = Color.White, fontWeight = FontWeight.Bold)
++                            Text(text = "Link existing key", fontSize = 12.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                         }
+                     }
+ 
+                     if (hasRegisteredQr) {
+                         Spacer(modifier = Modifier.height(8.dp))
+                         Text(
+-                            text = "✓ QR Anchor Key is active",
++                            text = "QR key linked",
+                             color = earth.forestGreen,
+                             fontSize = 11.5.sp,
+                             fontWeight = FontWeight.Bold
+diff --git a/app/src/main/java/com/zenith/focus/feature/protection/ProtectionScreen.kt b/app/src/main/java/com/zenith/focus/feature/protection/ProtectionScreen.kt
+index 063f60f3162e0f1ebb59c889aed88b150457c996..7692c19c13d8504672be3f4afed72e9bd7c42872 100644
+--- a/app/src/main/java/com/zenith/focus/feature/protection/ProtectionScreen.kt
++++ b/app/src/main/java/com/zenith/focus/feature/protection/ProtectionScreen.kt
+@@ -102,16 +102,6 @@ fun ProtectionScreen(
+                 .padding(horizontal = 22.dp, vertical = 20.dp)
+         ) {
+             // ====================================================================
+-            // 1. EDITORIAL HEADER: Shields & Interventions
+-            // ====================================================================
+-            Text(
+-                text = "SHIELDS & INTERVENTIONS",
+-                color = OrbitalCoral,
+-                fontSize = 11.5.sp,
+-                fontWeight = FontWeight.Bold,
+-                letterSpacing = 1.2.sp
+-            )
+-            Spacer(modifier = Modifier.height(4.dp))
+             Text(
+                 text = "Feed & Web Shields",
+                 color = earth.textPrimary,
+@@ -119,13 +109,6 @@ fun ProtectionScreen(
+                 fontFamily = FontFamily.Serif,
+                 fontWeight = FontWeight.Normal
+             )
+-            Spacer(modifier = Modifier.height(6.dp))
+-            Text(
+-                text = "Surgical interception & hardware-level dismissal when addictive feeds or explicit loops are opened.",
+-                color = earth.textMuted,
+-                fontSize = 13.sp,
+-                lineHeight = 18.sp
+-            )
+ 
+             Spacer(modifier = Modifier.height(20.dp))
+ 
+@@ -258,7 +241,7 @@ fun ProtectionScreen(
+             // ====================================================================
+             // 4. GROUP 1: SHORT-FORM ADDICTIVE FEEDS (UNIFIED FROSTED CONTAINER)
+             // ====================================================================
+-            GroupHeader(title = "SHORT-FORM FEEDS", subtitle = "Sub-16ms surgical dismissal")
++            GroupHeader("SHORT-FORM FEEDS")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -274,7 +257,7 @@ fun ProtectionScreen(
+                         icon = Icons.Outlined.PlayCircleOutline,
+                         iconTint = OrbitalCoral,
+                         title = "YouTube Shorts",
+-                        subtitle = "Surgically closes Shorts player while keeping long videos open",
++                        subtitle = "Block Shorts and keep long videos available",
+                         isChecked = if (isNuclearActive) nuclearSession.enabledCategories.contains(ContentCategory.YOUTUBE_SHORTS) else config.blockYouTubeShorts,
+                         enabled = !isNuclearActive,
+                         onCheckedChange = { onToggleCategory(ContentCategory.YOUTUBE_SHORTS, it) }
+@@ -287,7 +270,7 @@ fun ProtectionScreen(
+                         icon = Icons.Outlined.MovieFilter,
+                         iconTint = OrbitalViolet,
+                         title = "Instagram Reels",
+-                        subtitle = "Surgically closes reel player; DMs, feeds & profiles remain open",
++                        subtitle = "Block Reels and keep chats, feeds and profiles available",
+                         isChecked = if (isNuclearActive) nuclearSession.enabledCategories.contains(ContentCategory.INSTAGRAM_REELS) else config.blockInstagramReels,
+                         enabled = !isNuclearActive,
+                         onCheckedChange = { onToggleCategory(ContentCategory.INSTAGRAM_REELS, it) }
+@@ -313,7 +296,7 @@ fun ProtectionScreen(
+                         icon = Icons.Outlined.Videocam,
+                         iconTint = OrbitalAmber,
+                         title = "Snapchat Spotlight",
+-                        subtitle = "Blocks Spotlight vertical feed; personal snaps & chats remain open",
++                        subtitle = "Block Spotlight and keep snaps and chats available",
+                         isChecked = if (isNuclearActive) nuclearSession.enabledCategories.contains(ContentCategory.SNAPCHAT_SPOTLIGHT) else config.blockSnapchatSpotlight,
+                         enabled = !isNuclearActive,
+                         onCheckedChange = { onToggleCategory(ContentCategory.SNAPCHAT_SPOTLIGHT, it) }
+@@ -350,9 +333,9 @@ fun ProtectionScreen(
+             Spacer(modifier = Modifier.height(24.dp))
+ 
+             // ====================================================================
+-            // 5. GROUP 2: EXPLICIT CONTENT BARRIER (UNIFIED FROSTED CONTAINER)
++            // 5. GROUP 2: WEB CONTENT (UNIFIED FROSTED CONTAINER)
+             // ====================================================================
+-            GroupHeader(title = "EXPLICIT CONTENT BARRIER", subtitle = "Zero-tolerance boundary protection")
++            GroupHeader("WEB CONTENT")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -392,9 +375,9 @@ fun ProtectionScreen(
+             Spacer(modifier = Modifier.height(24.dp))
+ 
+             // ====================================================================
+-            // 6. GROUP 3: HARDWARE ENFORCEMENT DEPTH (UNIFIED FROSTED CONTAINER)
++            // 6. GROUP 3: ADVANCED PROTECTION (UNIFIED FROSTED CONTAINER)
+             // ====================================================================
+-            GroupHeader(title = "HARDWARE ENFORCEMENT DEPTH", subtitle = "Low-level anti-tamper heuristics")
++            GroupHeader("ADVANCED PROTECTION")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -431,36 +414,19 @@ fun ProtectionScreen(
+                 }
+             }
+ 
+-            Spacer(modifier = Modifier.height(100.dp))
+         }
+     }
+ }
+ 
+ @Composable
+-private fun GroupHeader(title: String, subtitle: String) {
+-    val earth = EarthTheme.colors
+-    Column(
+-        modifier = Modifier
+-            .fillMaxWidth()
+-            .padding(horizontal = 2.dp, vertical = 2.dp)
+-    ) {
+-        Text(
+-            text = title,
+-            color = earth.textPrimary,
+-            fontSize = 12.sp,
+-            fontWeight = FontWeight.Bold,
+-            letterSpacing = 1.sp
+-        )
+-        if (subtitle.isNotBlank()) {
+-            Spacer(modifier = Modifier.height(2.dp))
+-            Text(
+-                text = subtitle,
+-                color = earth.textMuted,
+-                fontSize = 11.5.sp,
+-                lineHeight = 15.sp
+-            )
+-        }
+-    }
++private fun GroupHeader(title: String) {
++    Text(
++        text = title,
++        color = EarthTheme.colors.textPrimary,
++        fontSize = 12.sp,
++        fontWeight = FontWeight.Bold,
++        letterSpacing = 1.sp
++    )
+ }
+ 
+ @Composable
+diff --git a/app/src/main/java/com/zenith/focus/feature/settings/SettingsScreen.kt b/app/src/main/java/com/zenith/focus/feature/settings/SettingsScreen.kt
+index f20ee6936eca7a1ef2abe54f405274fc990f4525..5594b84600156aedcc0ee24e01c9841282c91af9 100644
+--- a/app/src/main/java/com/zenith/focus/feature/settings/SettingsScreen.kt
++++ b/app/src/main/java/com/zenith/focus/feature/settings/SettingsScreen.kt
+@@ -50,6 +50,7 @@ import androidx.compose.material3.OutlinedButton
+ import androidx.compose.material3.OutlinedTextField
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.collectAsState
+@@ -65,8 +66,10 @@ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.platform.LocalClipboardManager
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalLifecycleOwner
++import androidx.compose.ui.text.AnnotatedString
+ import androidx.compose.ui.text.font.FontFamily
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.input.KeyboardType
+@@ -100,8 +103,6 @@ fun SettingsScreen(
+     onUpdateHabitConfig: (HabitConfig) -> Unit = {},
+     onUpdateProtectionConfig: (ProtectionConfig) -> Unit = {},
+     onOpenPhysicalAnchorDialog: () -> Unit = {},
+-    todayTotalBlocks: Int = 0,
+-    focusStreakDays: Int = 1,
+     onShowUpdateDialog: () -> Unit = {},
+     onSelectFrictionType: (FrictionType) -> Unit = {},
+     onSetPin: suspend (String) -> Unit = {},
+@@ -110,7 +111,6 @@ fun SettingsScreen(
+ ) {
+     val earth = EarthTheme.colors
+     val context = LocalContext.current
+-    val clipboardManager = androidx.compose.ui.platform.LocalClipboardManager.current
+     val coroutineScope = rememberCoroutineScope()
+     val handleOpenAccessibility: () -> Unit = onEnableAccessibility ?: {
+         OemNavigationManager.openAccessibilitySettings(context)
+@@ -177,30 +177,13 @@ fun SettingsScreen(
+                 .padding(horizontal = 22.dp, vertical = 20.dp)
+         ) {
+             // ====================================================================
+-            // 1. EDITORIAL HEADER
+-            // ====================================================================
+-            Text(
+-                text = "SYSTEM & PREFERENCES",
+-                color = OrbitalCoral,
+-                fontSize = 11.5.sp,
+-                fontWeight = FontWeight.Bold,
+-                letterSpacing = 1.2.sp
+-            )
+-            Spacer(modifier = Modifier.height(4.dp))
+             Text(
+-                text = "Settings & Guard",
++                text = "Settings",
+                 color = earth.textPrimary,
+                 fontSize = 28.sp,
+                 fontFamily = FontFamily.Serif,
+                 fontWeight = FontWeight.Normal
+             )
+-            Spacer(modifier = Modifier.height(6.dp))
+-            Text(
+-                text = "Configure hardware defenses, mindful routines, and device armor.",
+-                color = earth.textMuted,
+-                fontSize = 13.sp,
+-                lineHeight = 18.sp
+-            )
+ 
+             Spacer(modifier = Modifier.height(20.dp))
+ 
+@@ -246,7 +229,7 @@ fun SettingsScreen(
+             // ====================================================================
+             // 3. GROUP 1: SYSTEM HARDWARE ENFORCERS (UNIFIED FROSTED CONTAINER)
+             // ====================================================================
+-            GroupHeader(title = "HARDWARE SHIELDS", subtitle = "Core system bindings")
++            GroupHeader("SYSTEM PERMISSIONS")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -262,7 +245,7 @@ fun SettingsScreen(
+                         icon = Icons.Outlined.Shield,
+                         iconTint = if (isServiceConnected) OrbitalMint else OrbitalCoral,
+                         title = "Accessibility Shield",
+-                        subtitle = if (isServiceConnected) "Active & protecting dopamine baseline" else "Disabled • Tap to grant permission",
++                        subtitle = if (isServiceConnected) "Service connected" else "Disabled • Tap to grant permission",
+                         badge = if (isServiceConnected) "ACTIVE" else "REQUIRED",
+                         badgeColor = if (isServiceConnected) OrbitalMint else OrbitalCoral,
+                         onClick = handleOpenAccessibility
+@@ -305,7 +288,7 @@ fun SettingsScreen(
+             // ====================================================================
+             // 4. GROUP 2: MINDFUL HABIT SCHEDULES (UNIFIED FROSTED CONTAINER)
+             // ====================================================================
+-            GroupHeader(title = "ATTENTION ROUTINES", subtitle = "Automated habit prompts")
++            GroupHeader("ATTENTION ROUTINES")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -387,9 +370,9 @@ fun SettingsScreen(
+             Spacer(modifier = Modifier.height(24.dp))
+ 
+             // ====================================================================
+-            // PSYCHOLOGICAL ARMOR (ANTI-IMPULSE ENGINES)
++            // SCROLLING CONTROLS (ANTI-IMPULSE ENGINES)
+             // ====================================================================
+-            GroupHeader(title = "PSYCHOLOGICAL ARMOR", subtitle = "Impulse, time blindness & doomscroll guards")
++            GroupHeader("SCROLLING CONTROLS")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -445,9 +428,9 @@ fun SettingsScreen(
+             Spacer(modifier = Modifier.height(24.dp))
+ 
+             // ====================================================================
+-            // PHYSICAL & SENSORY ARMOR (NFC / QR ANCHOR & AUTO-GRAYSCALE)
++            // DISPLAY & FOCUS KEY (NFC / QR ANCHOR & AUTO-GRAYSCALE)
+             // ====================================================================
+-            GroupHeader(title = "PHYSICAL & SENSORY ARMOR", subtitle = "Hardware NFC/QR keys & dopamine-free display")
++            GroupHeader("DISPLAY & FOCUS KEY")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -462,11 +445,11 @@ fun SettingsScreen(
+                     SettingsToggleRow(
+                         icon = Icons.Outlined.ColorLens,
+                         iconTint = if (isSecureSettingsGranted) OrbitalMint else OrbitalAmber,
+-                        title = "Auto-Grayscale (Monochrome)",
++                        title = "Auto-grayscale",
+                         subtitle = if (isSecureSettingsGranted)
+-                            "Monochrome screen during Nuclear Mode to kill color dopamine"
++                            "Switch to grayscale during Nuclear Mode"
+                         else
+-                            "Requires 1-time ADB permission • Tap command below to copy",
++                            "Requires a one-time ADB permission",
+                         isChecked = config.enableAutoGrayscale,
+                         onCheckedChange = { enabled ->
+                             if (!enabled && isNuclearActive) {
+@@ -484,35 +467,10 @@ fun SettingsScreen(
+                     )
+ 
+                     if (!isSecureSettingsGranted) {
+-                        Spacer(modifier = Modifier.height(6.dp))
+-                        Box(
+-                            modifier = Modifier
+-                                .fillMaxWidth()
+-                                .clip(RoundedCornerShape(10.dp))
+-                                .background(Color(0xFFFFF3E0))
+-                                .border(1.dp, Color(0xFFFFB74D), RoundedCornerShape(10.dp))
+-                                .clickable {
+-                                    clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(com.zenith.focus.feature.sensory.GrayscaleController.ADB_GRANT_COMMAND))
+-                                    android.widget.Toast.makeText(context, "ADB grant command copied to clipboard!", android.widget.Toast.LENGTH_SHORT).show()
+-                                }
+-                                .padding(10.dp)
+-                        ) {
+-                            Column {
+-                                Row(verticalAlignment = Alignment.CenterVertically) {
+-                                    Text(text = "⚠️ ADB SETUP REQUIRED", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
+-                                    Spacer(modifier = Modifier.width(6.dp))
+-                                    Text(text = "(Tap to Copy)", fontSize = 10.sp, color = Color(0xFFE65100))
+-                                }
+-                                Spacer(modifier = Modifier.height(2.dp))
+-                                Text(
+-                                    text = com.zenith.focus.feature.sensory.GrayscaleController.ADB_GRANT_COMMAND,
+-                                    fontSize = 11.sp,
+-                                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+-                                    color = Color(0xFFBF360C)
+-                                )
+-                            }
+-                        }
+-                        Spacer(modifier = Modifier.height(8.dp))
++                        AdbSetupCommand(
++                            label = "Grayscale setup",
++                            command = com.zenith.focus.feature.sensory.GrayscaleController.ADB_GRANT_COMMAND
++                        )
+                     }
+ 
+                     EtherealDivider()
+@@ -522,11 +480,11 @@ fun SettingsScreen(
+                     SettingsActionRow(
+                         icon = Icons.Outlined.Nfc,
+                         iconTint = if (config.enablePhysicalAnchor && hasAnchorLinked) OrbitalMint else OrbitalSky,
+-                        title = "Physical Anchor Key (NFC / QR)",
++                        title = "Physical focus key",
+                         subtitle = if (hasAnchorLinked)
+-                            "Active • Tap card or scan QR to unlock early"
++                            "Use your linked key to unlock early"
+                         else
+-                            "Free DIY Brick alternative • Tap to link card or QR",
++                            "Set up an optional key for early unlock",
+                         badge = if (config.enablePhysicalAnchor && hasAnchorLinked) "ACTIVE" else "CONFIGURE",
+                         badgeColor = if (config.enablePhysicalAnchor && hasAnchorLinked) OrbitalMint else OrbitalSky,
+                         onClick = onOpenPhysicalAnchorDialog
+@@ -537,9 +495,9 @@ fun SettingsScreen(
+             Spacer(modifier = Modifier.height(24.dp))
+ 
+             // ====================================================================
+-            // UNLOCK FRICTION & PIN CHALLENGE CONFIGURATION
++            // EARLY UNLOCK CHALLENGE CONFIGURATION
+             // ====================================================================
+-            GroupHeader(title = "UNLOCK FRICTION & PIN", subtitle = "Challenge required before unlocking Focus Lock early")
++            GroupHeader("UNLOCK FRICTION & PIN")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -579,7 +537,7 @@ fun SettingsScreen(
+                         icon = Icons.Outlined.Security,
+                         iconTint = if (hasPin) OrbitalMint else OrbitalSky,
+                         title = "Focus PIN Code",
+-                        subtitle = if (hasPin) "4–8 digit PIN active" else "Optional PIN required for PIN_CODE mode",
++                        subtitle = if (hasPin) "4–8 digit PIN active" else "Set a PIN for early unlock",
+                         badge = if (hasPin) "MANAGE" else "SET PIN",
+                         badgeColor = if (hasPin) OrbitalMint else OrbitalSky,
+                         onClick = { showPinSetupDialog = true }
+@@ -610,7 +568,7 @@ fun SettingsScreen(
+             // ====================================================================
+             // 5. GROUP 3: APPLICATION UPDATES & ENGINE (UNIFIED FROSTED CONTAINER)
+             // ====================================================================
+-            GroupHeader(title = "ENGINE & UPDATES", subtitle = "Release channel")
++            GroupHeader("APP VERSION")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -633,14 +591,13 @@ fun SettingsScreen(
+                                 fontSize = 15.sp,
+                                 fontWeight = FontWeight.Bold
+                             )
+-                            Text(
+-                                text = when (updateState) {
+-                                    is UpdateState.Available -> "Update v${updateState.manifest.versionName} ready • ${focusStreakDays}d streak"
+-                                    else -> "Ethereal Aurora • $todayTotalBlocks kicks today • ${focusStreakDays}d streak"
+-                                },
+-                                color = if (updateState is UpdateState.Available) OrbitalCoral else earth.textMuted,
+-                                fontSize = 12.sp
+-                            )
++                            if (updateState is UpdateState.Available) {
++                                Text(
++                                    text = "Update v${updateState.manifest.versionName} ready",
++                                    color = OrbitalCoral,
++                                    fontSize = 12.sp
++                                )
++                            }
+                         }
+ 
+                         if (com.zenith.focus.BuildConfig.ENABLE_SELF_UPDATER) {
+@@ -674,9 +631,9 @@ fun SettingsScreen(
+             Spacer(modifier = Modifier.height(24.dp))
+ 
+             // ====================================================================
+-            // GOD MODE (ADB DEVICE OWNER) CARD
++            // DEVICE OWNER
+             // ====================================================================
+-            GroupHeader(title = "GOD MODE (ADB)", subtitle = "Ultimate tamper-proofing")
++            GroupHeader("ADVANCED")
+             Spacer(modifier = Modifier.height(10.dp))
+ 
+             Card(
+@@ -700,7 +657,7 @@ fun SettingsScreen(
+                             Text(if (isDeviceOwner) "⚡" else "🛡️", fontSize = 18.sp)
+                             Spacer(modifier = Modifier.width(8.dp))
+                             Text(
+-                                text = "Device Owner Status",
++                                text = "Device Owner",
+                                 color = earth.textPrimary,
+                                 fontSize = 15.sp,
+                                 fontWeight = FontWeight.Bold
+@@ -713,7 +670,7 @@ fun SettingsScreen(
+                                 .padding(horizontal = 8.dp, vertical = 4.dp)
+                         ) {
+                             Text(
+-                                text = if (isDeviceOwner) "Active (God Mode Armed)" else "Not Enabled",
++                                text = if (isDeviceOwner) "Active" else "Not Enabled",
+                                 color = if (isDeviceOwner) earth.forestGreen else earth.textMuted,
+                                 fontSize = 11.sp,
+                                 fontWeight = FontWeight.Bold
+@@ -726,54 +683,24 @@ fun SettingsScreen(
+                         text = if (isDeviceOwner) {
+                             "Device Owner privileges active. Uninstallation, application controls, and safe boot are natively blocked during Nuclear Sessions."
+                         } else {
+-                            "Connect your phone to a PC and run the ADB command below to grant Device Owner privileges for zero-bypass focus."
++                            "Optional. Device Owner can restrict uninstall, app controls and safe boot during Nuclear Mode."
+                         },
+                         color = earth.textMuted,
+                         fontSize = 12.sp,
+                         lineHeight = 16.sp
+                     )
+ 
+-                    Spacer(modifier = Modifier.height(12.dp))
+-
+-                    // ADB Command Box with Copy button
+-                    Box(
+-                        modifier = Modifier
+-                            .fillMaxWidth()
+-                            .clip(RoundedCornerShape(12.dp))
+-                            .background(Color(0xFFF2EEE9))
+-                            .clickable {
+-                                clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(com.zenith.focus.core.security.DeviceOwnerManager.ADB_PROVISION_COMMAND))
+-                                android.widget.Toast.makeText(context, "Copied ADB command to clipboard", android.widget.Toast.LENGTH_SHORT).show()
+-                            }
+-                            .padding(12.dp)
+-                    ) {
+-                        Row(
+-                            modifier = Modifier.fillMaxWidth(),
+-                            verticalAlignment = Alignment.CenterVertically,
+-                            horizontalArrangement = Arrangement.SpaceBetween
+-                        ) {
+-                            Text(
+-                                text = com.zenith.focus.core.security.DeviceOwnerManager.ADB_PROVISION_COMMAND,
+-                                color = Color(0xFF333333),
+-                                fontSize = 10.5.sp,
+-                                fontFamily = FontFamily.Monospace,
+-                                modifier = Modifier.weight(1f).padding(end = 8.dp)
+-                            )
+-                            Text(
+-                                text = "COPY",
+-                                color = OrbitalCoral,
+-                                fontSize = 11.sp,
+-                                fontWeight = FontWeight.Bold
+-                            )
+-                        }
+-                    }
++                    AdbSetupCommand(
++                        label = "Device Owner setup",
++                        command = com.zenith.focus.core.security.DeviceOwnerManager.ADB_PROVISION_COMMAND
++                    )
+ 
+                     if (isDeviceOwner) {
+                         Spacer(modifier = Modifier.height(12.dp))
+                         OutlinedButton(
+                             onClick = {
+                                 if (isNuclearActive) {
+-                                    android.widget.Toast.makeText(context, "Cannot deactivate God Mode during an active lock!", android.widget.Toast.LENGTH_SHORT).show()
++                                    android.widget.Toast.makeText(context, "Cannot deactivate Device Owner during an active lock!", android.widget.Toast.LENGTH_SHORT).show()
+                                 } else {
+                                     val success = com.zenith.focus.core.security.DeviceOwnerManager.deactivateDeviceOwner(context)
+                                     if (success) {
+@@ -787,7 +714,7 @@ fun SettingsScreen(
+                             modifier = Modifier.fillMaxWidth().height(38.dp)
+                         ) {
+                             Text(
+-                                text = if (isNuclearActive) "LOCKED DURING NUCLEAR MODE" else "DEACTIVATE GOD MODE",
++                                text = if (isNuclearActive) "LOCKED DURING NUCLEAR MODE" else "DEACTIVATE DEVICE OWNER",
+                                 fontSize = 11.sp,
+                                 fontWeight = FontWeight.Bold
+                             )
+@@ -846,7 +773,6 @@ fun SettingsScreen(
+                 }
+             }
+ 
+-            Spacer(modifier = Modifier.height(100.dp))
+         }
+     }
+ 
+@@ -1256,32 +1182,45 @@ private fun TimeStepperRow(
+ }
+ 
+ @Composable
+-private fun GroupHeader(title: String, subtitle: String) {
++private fun AdbSetupCommand(label: String, command: String) {
++    var expanded by remember { mutableStateOf(false) }
++    val context = LocalContext.current
++    val clipboard = LocalClipboardManager.current
+     val earth = EarthTheme.colors
+-    Column(
+-        modifier = Modifier
+-            .fillMaxWidth()
+-            .padding(horizontal = 2.dp, vertical = 2.dp)
+-    ) {
+-        Text(
+-            text = title,
+-            color = earth.textPrimary,
+-            fontSize = 12.sp,
+-            fontWeight = FontWeight.Bold,
+-            letterSpacing = 1.sp
+-        )
+-        if (subtitle.isNotBlank()) {
+-            Spacer(modifier = Modifier.height(2.dp))
+-            Text(
+-                text = subtitle,
+-                color = earth.textMuted,
+-                fontSize = 11.5.sp,
+-                lineHeight = 15.sp
+-            )
++    TextButton(onClick = { expanded = !expanded }) {
++        Text(if (expanded) "Hide ADB command" else "$label (ADB)", color = earth.textPrimary)
++    }
++    if (expanded) {
++        Column(
++            modifier = Modifier
++                .fillMaxWidth()
++                .clip(RoundedCornerShape(12.dp))
++                .background(earth.surfaceVariant)
++                .clickable {
++                    clipboard.setText(AnnotatedString(command))
++                    Toast.makeText(context, "ADB command copied", Toast.LENGTH_SHORT).show()
++                }
++                .padding(12.dp),
++            verticalArrangement = Arrangement.spacedBy(6.dp)
++        ) {
++            Text(command, color = earth.textPrimary, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
++            Text("Tap to copy", color = earth.textPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+         }
++        Spacer(Modifier.height(8.dp))
+     }
+ }
+ 
++@Composable
++private fun GroupHeader(title: String) {
++    Text(
++        text = title,
++        color = EarthTheme.colors.textPrimary,
++        fontSize = 12.sp,
++        fontWeight = FontWeight.Bold,
++        letterSpacing = 1.sp
++    )
++}
++
+ @Composable
+ private fun SettingsActionRow(
+     icon: ImageVector,
+diff --git a/app/src/main/java/com/zenith/focus/feature/stats/StatisticsScreen.kt b/app/src/main/java/com/zenith/focus/feature/stats/StatisticsScreen.kt
+index 67f417c2946ffb1d9b27e557f62ad9fd68720e82..615e4f8e96e05df2df79dfe984423d557d57a3ee 100644
+--- a/app/src/main/java/com/zenith/focus/feature/stats/StatisticsScreen.kt
++++ b/app/src/main/java/com/zenith/focus/feature/stats/StatisticsScreen.kt
+@@ -268,9 +268,9 @@ fun StatisticsScreen(
+ 
+                         Text(
+                             text = if (todayTotalBlocks > 0) {
+-                                "Deflected $todayTotalBlocks addictive kicks today. Dopamine baseline steady."
++                                "Blocked today: $todayTotalBlocks"
+                             } else {
+-                                "Zero distractions opened today. Perfect mindful focus."
++                                "No blocks recorded today."
+                             },
+                             color = earth.textMuted,
+                             fontSize = 13.sp,
+@@ -567,13 +567,13 @@ fun StatisticsScreen(
+                             Text(text = "🛡️", fontSize = 24.sp)
+                             Spacer(modifier = Modifier.height(8.dp))
+                             Text(
+-                                text = "Zero deflections recorded yet today",
++                                text = "No recent blocks",
+                                 color = earth.textPrimary,
+                                 fontSize = 13.5.sp,
+                                 fontWeight = FontWeight.SemiBold
+                             )
+                             Text(
+-                                text = "Addictive feeds and adult sites will appear here when deflected.",
++                                text = "Blocked apps, feeds and websites will appear here.",
+                                 color = earth.textMuted,
+                                 fontSize = 11.5.sp,
+                                 textAlign = TextAlign.Center
+@@ -693,7 +693,6 @@ fun StatisticsScreen(
+                 }
+             }
+ 
+-            Spacer(modifier = Modifier.height(100.dp))
+         }
+     }
+ 
+diff --git a/app/src/main/java/com/zenith/focus/feature/unlock/UnlockFrictionDialog.kt b/app/src/main/java/com/zenith/focus/feature/unlock/UnlockFrictionDialog.kt
+index f916f86f47b3db3c91a3d093c1ec3f286874be38..91d289b4e0ea795a20a417e3e33780101bc2d7fb 100644
+--- a/app/src/main/java/com/zenith/focus/feature/unlock/UnlockFrictionDialog.kt
++++ b/app/src/main/java/com/zenith/focus/feature/unlock/UnlockFrictionDialog.kt
+@@ -152,7 +152,7 @@ fun UnlockFrictionDialog(
+                 onUnlockConfirmed()
+                 onDismiss()
+             } else {
+-                Toast.makeText(context, "✗ Wrong NFC Card. Tap the registered card.", Toast.LENGTH_SHORT).show()
++                Toast.makeText(context, "Tap your linked NFC key.", Toast.LENGTH_SHORT).show()
+             }
+         }
+     }
+@@ -240,7 +240,7 @@ fun UnlockFrictionDialog(
+                     )
+                     Spacer(modifier = Modifier.height(4.dp))
+                     Text(
+-                        text = "Tap Card or Scan QR Key",
++                        text = "Use your focus key",
+                         color = earth.forestDark,
+                         fontSize = 18.sp,
+                         fontWeight = FontWeight.Black,
+@@ -248,7 +248,11 @@ fun UnlockFrictionDialog(
+                     )
+                     Spacer(modifier = Modifier.height(6.dp))
+                     Text(
+-                        text = "You locked this session with a physical focus key. Tap your registered NFC card against your phone or enter the QR key.",
++                        text = when {
++                            config.nfcAnchorHash.isBlank() -> "Enter your linked QR key."
++                            config.qrAnchorHash.isBlank() -> "Tap your linked NFC key against your phone."
++                            else -> "Tap your linked NFC key or enter your QR key."
++                        },
+                         color = earth.textMuted,
+                         fontSize = 12.5.sp,
+                         textAlign = TextAlign.Center,
+@@ -274,7 +278,7 @@ fun UnlockFrictionDialog(
+                                 }
+                             },
+                             isError = qrError != null,
+-                            placeholder = { Text("Enter QR payload token...", fontSize = 12.sp) },
++                            placeholder = { Text("QR key text", fontSize = 12.sp) },
+                             singleLine = true,
+                             modifier = Modifier.fillMaxWidth(),
+                             shape = RoundedCornerShape(10.dp),
+@@ -311,7 +315,7 @@ fun UnlockFrictionDialog(
+                         shape = RoundedCornerShape(12.dp),
+                         colors = ButtonDefaults.outlinedButtonColors(contentColor = earth.camelOchre)
+                     ) {
+-                        Text(text = "Lost Card / QR? (15m Cooldown)", fontSize = 12.sp, color = earth.camelOchre)
++                        Text(text = "Lost your key? (15m cooldown)", fontSize = 12.sp, color = earth.camelOchre)
+                     }
+                 } else {
+                     // STANDARD FOCUS LOCK FRICTION CHALLENGE
+diff --git a/app/src/test/java/com/zenith/focus/feature/applock/AppPickerSearchTest.kt b/app/src/test/java/com/zenith/focus/feature/applock/AppPickerSearchTest.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..cc06dc824e9e5772817c29517b4f989b76d2f450
+--- /dev/null
++++ b/app/src/test/java/com/zenith/focus/feature/applock/AppPickerSearchTest.kt
+@@ -0,0 +1,32 @@
++package com.zenith.focus.feature.applock
++
++import com.zenith.focus.domain.model.InstalledAppInfo
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class AppPickerSearchTest {
++    private val gpay = InstalledAppInfo("com.google.android.apps.nbu.paisa.user", "GPay")
++
++    @Test fun googlePayIsHiddenOnlyWhenBrowsingUnselectedApps() {
++        assertFalse(gpay.matchesPickerQuery("", false))
++        assertFalse(gpay.copy(appName = "Google Pay").matchesPickerQuery("  ", false))
++        assertTrue(gpay.copy(isLocked = true).matchesPickerQuery("", false))
++        assertTrue(gpay.matchesPickerQuery("", true))
++    }
++
++    @Test fun explicitSearchCanStillFindGooglePay() {
++        assertTrue(gpay.matchesPickerQuery(" google PAY ", false))
++        assertTrue(gpay.copy(appName = "Google Pay").matchesPickerQuery("gpay", false))
++        assertTrue(gpay.matchesPickerQuery("paisa.user", false))
++        assertFalse(gpay.matchesPickerQuery("maps", true))
++    }
++
++    @Test fun unrelatedAppsAndPackageSearchRemainAvailable() {
++        val app = InstalledAppInfo("org.example.reader", "Payday Reader")
++        assertTrue(app.matchesPickerQuery("", false))
++        assertTrue(app.matchesPickerQuery("day", false))
++        assertTrue(app.matchesPickerQuery("EXAMPLE", false))
++        assertFalse(app.matchesPickerQuery("GPay", false))
++    }
++}

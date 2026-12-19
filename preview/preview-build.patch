@@ -1,0 +1,66 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index a46ed11..c8c17a0 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -85,6 +85,8 @@ android {
+         }
+         playStore {
+             dimension "distribution"
++            applicationIdSuffix ".preview"
++            versionNameSuffix "-ui-preview"
+             buildConfigField "boolean", "ENABLE_SELF_UPDATER", "false"
+         }
+     }
+diff --git a/app/src/main/java/com/zenith/focus/core/security/DeviceOwnerManager.kt b/app/src/main/java/com/zenith/focus/core/security/DeviceOwnerManager.kt
+index 131ff86..58305fd 100644
+--- a/app/src/main/java/com/zenith/focus/core/security/DeviceOwnerManager.kt
++++ b/app/src/main/java/com/zenith/focus/core/security/DeviceOwnerManager.kt
+@@ -14,7 +14,7 @@ import com.zenith.focus.receiver.ZenithDeviceAdminReceiver
+  */
+ object DeviceOwnerManager {
+ 
+-    const val ADB_PROVISION_COMMAND = "adb shell dpm set-device-owner com.zenith.focus/.receiver.ZenithDeviceAdminReceiver"
++    const val ADB_PROVISION_COMMAND = "adb shell dpm set-device-owner com.zenith.focus.preview/com.zenith.focus.receiver.ZenithDeviceAdminReceiver"
+ 
+     fun getAdminComponent(context: Context): ComponentName {
+         return ZenithDeviceAdminReceiver.getComponentName(context)
+diff --git a/app/src/main/java/com/zenith/focus/feature/psychology/MindfulPauseManager.kt b/app/src/main/java/com/zenith/focus/feature/psychology/MindfulPauseManager.kt
+index c8007fe..7ade7fe 100644
+--- a/app/src/main/java/com/zenith/focus/feature/psychology/MindfulPauseManager.kt
++++ b/app/src/main/java/com/zenith/focus/feature/psychology/MindfulPauseManager.kt
+@@ -26,6 +26,7 @@ class MindfulPauseManager(
+         private fun isTransientSystemOrImePackage(lower: String): Boolean {
+             return lower.isBlank() ||
+                 lower == "com.zenith.focus" ||
++                lower == "com.zenith.focus.preview" ||
+                 lower == "android" ||
+                 lower.contains("systemui") ||
+                 lower.contains("inputmethod") ||
+diff --git a/app/src/main/java/com/zenith/focus/feature/sensory/GrayscaleController.kt b/app/src/main/java/com/zenith/focus/feature/sensory/GrayscaleController.kt
+index ecf4099..e9f4d94 100644
+--- a/app/src/main/java/com/zenith/focus/feature/sensory/GrayscaleController.kt
++++ b/app/src/main/java/com/zenith/focus/feature/sensory/GrayscaleController.kt
+@@ -15,7 +15,7 @@ import androidx.core.content.ContextCompat
+ object GrayscaleController {
+ 
+     private const val TAG = "GrayscaleController"
+-    const val ADB_GRANT_COMMAND = "adb shell pm grant com.zenith.focus android.permission.WRITE_SECURE_SETTINGS"
++    const val ADB_GRANT_COMMAND = "adb shell pm grant com.zenith.focus.preview android.permission.WRITE_SECURE_SETTINGS"
+ 
+     // System settings keys for Android's Daltonizer (Monochromacy)
+     const val DISPLAY_DALTONIZER_ENABLED = "accessibility_display_daltonizer_enabled"
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 402d8a9..f1cbb4c 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,7 +1,7 @@
+ <resources>
+-    <string name="app_name">Reel Narcotics</string>
+-    <string name="accessibility_service_label">Reel Narcotics Shield</string>
++    <string name="app_name">Reel Narcotics Preview</string>
++    <string name="accessibility_service_label">Reel Narcotics Preview Shield</string>
+     <string name="accessibility_service_description">Real-time short-form video interceptor for YouTube Shorts, Instagram Reels, and addictive scrolling feeds. Break the scroll. Take back your attention.</string>
+-    <string name="device_admin_label">Reel Narcotics Protection</string>
++    <string name="device_admin_label">Reel Narcotics Preview Protection</string>
+     <string name="device_admin_description">Locks Reel Narcotics to prevent uninstallation or tampering during active focus sessions. Break the scroll. Take back your attention.</string>
+ </resources>
