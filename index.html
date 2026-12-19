@@ -319,23 +319,16 @@
       </div>
 
       <!-- Right Mockup Column (Fluidly sized so it never clips or overflows) -->
-      <div class="lg:col-span-5 flex justify-center relative mt-2 lg:mt-0 px-2 sm:px-0">
+      <div class="lg:col-span-5 flex flex-col items-center justify-center relative mt-2 lg:mt-0 px-2 sm:px-0">
         <!-- Glow backing -->
         <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 via-transparent to-burgundy/10 blur-2xl rounded-full pointer-events-none"></div>
 
-        <!-- Phone Frame -->
-        <div class="relative w-[250px] xs:w-[270px] sm:w-[300px] md:w-[320px] max-w-[85vw] p-2.5 sm:p-3.5 bg-gradient-to-b from-slate-700 via-slate-900 to-black rounded-[36px] sm:rounded-[46px] shadow-2xl border-[3px] sm:border-4 border-slate-700/60 phone-mockup">
-          <!-- Dynamic Island / Speaker cutout -->
-          <div class="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 w-20 sm:w-28 h-3 sm:h-3.5 bg-black rounded-full z-20 flex items-center justify-center">
-            <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-slate-900 mr-1.5 sm:mr-2"></div>
-            <div class="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-blue-900/60"></div>
-          </div>
-          
-          <!-- Inner Screen -->
-          <div class="rounded-[28px] sm:rounded-[38px] overflow-hidden bg-obsidian-950 border border-slate-800 relative shadow-inner">
-            <img src="assets/screenshot_home.png" alt="Reel Narcotics Live Screen" class="w-full h-auto object-cover select-none" loading="eager" />
-          </div>
-        </div>
+        <a href="#ui-preview" class="relative flex flex-col items-center max-w-full group">
+          <span class="mb-4 text-xs font-bold tracking-widest uppercase text-emerald-bright group-hover:underline underline-offset-4">New interface · Preview</span>
+          <span class="block w-[252px] sm:w-[284px] max-w-[85vw] p-2 bg-gradient-to-b from-slate-700 via-slate-900 to-black shadow-2xl border-[3px] border-slate-700/60 phone-mockup">
+            <img src="preview/home.png" width="1179" height="2553" alt="Preview of the updated Reel Narcotics Home screen" class="block rounded-[35px] w-full h-auto select-none" fetchpriority="high" />
+          </span>
+        </a>
       </div>
 
     </div>
