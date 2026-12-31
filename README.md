@@ -4,13 +4,13 @@ Pause the short video feeds you choose and keep the rest of your apps within rea
 
 **[Download stable APK](https://reel-narcotics.vercel.app/reel-narcotics-latest.apk)** · [Website](https://reel-narcotics.vercel.app/) · [Current stable version and SHA-256](https://reel-narcotics.vercel.app/latest/update.json) · [Android source](https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION) · [Releases](https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION/releases)
 
-## The 3.1.0 interface
+## Android v3.1.0 · Build 42
 
 | Home | Focus Lock | Shields | App Lock | Settings |
 | :---: | :---: | :---: | :---: | :---: |
 | <img width="180" src="assets/screenshot_home.png" alt="Focus timer"> | <img width="180" src="assets/screenshot_focus.png" alt="Dark mode countdown"> | <img width="180" src="assets/screenshot_shields.png" alt="Feed choices"> | <img width="180" src="assets/screenshot_applock.png" alt="App rules"> | <img width="180" src="assets/screenshot_settings.png" alt="Freezer and battery settings"> |
 
-Screens rendered with sample data in Android 15 UI tests. The live manifest identifies the currently published signed build.
+The screenshots use sample data from Android 15 UI tests. [View the v3.1.0 release and SHA-256](https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION/releases/tag/v3.1.0).
 
 - Set a Focus timer or start a Nuclear session. Review the duration first. Nuclear Mode has no early unlock in the app.
 - Assign Focus, Nuclear or 24/7 rules in App Lock. Search keeps your selections.

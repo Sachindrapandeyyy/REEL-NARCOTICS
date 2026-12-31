@@ -6,7 +6,7 @@ const path = require('node:path')
 const home = path.resolve(__dirname,'..')
 const serve = require('../api/release.js')
 const stable = require('../latest/update.json')
-const next = {...stable, versionCode:43, versionName:'3.1.1', apk:{
+const next = {...stable, versionCode:stable.versionCode + 1, versionName:'3.1.1', apk:{
   ...stable.apk, url:'https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION/releases/download/v3.1.1/reel-narcotics-3.1.1.apk'
 }}
 
@@ -24,7 +24,7 @@ async function request(t, payload, download) {
 test('versioned and stable downloads match the checked-in manifest',()=>{
   assert.deepEqual(stable, require('../releases/'+stable.versionName+'/update.json'))
   assert.equal(stable.packageName,'com.zenith.focus')
-  assert.ok(stable.versionCode >= 41)
+  assert.ok(stable.versionCode >= 42)
   assert.match(stable.versionName,/^3\./)
   for(const file of ['reel-narcotics-latest.apk','assets/reel-narcotics-latest.apk',new URL(stable.apk.url).pathname.slice(1)]){
     const bytes=fs.readFileSync(path.join(home,file))
@@ -44,7 +44,7 @@ for (const [label,entry] of Object.entries({
 })
 test('accept a higher build and only return known distribution URLs',async t=>{
   const res=await request(t,next)
-  assert.equal(res.body.versionCode,43)
+  assert.equal(res.body.versionCode,next.versionCode)
   assert.equal(res.body.apk.url,next.apk.url)
   assert.equal(res.body.apk.fallbackUrl,undefined)
 })
@@ -55,5 +55,18 @@ test('download URL follows a new version',async t=>{
 })
 test('existing downloads survive a GitHub outage',async t=>{
   const res=await request(t,null,'apk')
+  assert.equal(res.headers.Location,stable.apk.url)
+})
+
+test('the no-script download page matches the bundled release',()=>{
+  const page=fs.readFileSync(path.join(home,'index.html'),'utf8')
+  assert.ok(page.includes('data-version>v'+stable.versionName+'<'))
+  assert.ok(page.includes('id="build">'+stable.versionCode+'<'))
+  assert.ok(!page.includes('id="pending"'))
+  assert.equal(page.split('href="/reel-narcotics-latest.apk" download').length-1,3)
+})
+
+test('the same build keeps the verified website download',async t=>{
+  const res=await request(t,{...next,versionCode:stable.versionCode},'apk')
   assert.equal(res.headers.Location,stable.apk.url)
 })

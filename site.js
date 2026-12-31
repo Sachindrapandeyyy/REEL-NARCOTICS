@@ -26,9 +26,6 @@ async function showRelease() {
       info.versionCode < 42 || !/^\d+\.\d+\.\d+$/.test(info.versionName) ||
       !Number.isSafeInteger(info.apk?.sizeBytes) || info.apk.sizeBytes <= 0) return
 
-  document.getElementById('pending')?.remove()
-  document.getElementById('phase').textContent = 'Stable release'
-  document.getElementById('next-version').textContent = 'v' + info.versionName
   for (const el of document.querySelectorAll('[data-version]')) el.textContent = 'v' + info.versionName
   document.getElementById('build').textContent = info.versionCode
   document.querySelector('[data-size]').textContent = '· ' + (info.apk.sizeBytes / 1048576).toFixed(1) + ' MB'

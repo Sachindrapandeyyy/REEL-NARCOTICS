@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.zenith.focus",
+  "versionCode": 42,
+  "versionName": "3.1.0",
+  "minimumSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseDate": "2026-12-31T08:53:48.236Z",
+  "apk": {
+    "url": "https://reel-narcotics.vercel.app/assets/ReelNarcotics-v3.1.0-Release.apk",
+    "fallbackUrl": "https://github.com/Sachindrapandeyyy/REEL-NARCOTICS-APPLICATION/releases/download/v3.1.0/reel-narcotics-3.1.0.apk",
+    "sizeBytes": 12271296,
+    "sha256": "8b3b5dcf60d9b19353bc5314bf2977e6ff1dd1ea430199f8ee34f8a2feccbbd2"
+  },
+  "releaseNotes": [
+    "Start Focus from a simpler home screen, with light and dark themes.",
+    "Pick apps for Focus, Nuclear or 24/7 rules. Search keeps your selections.",
+    "Freezer protection checks the selected app in supported XOS pickers during a session.",
+    "Review battery optimization in Settings. Idle shields skip unnecessary screen scans.",
+    "The updater keeps your download when you return from Android settings."
+  ]
+}
